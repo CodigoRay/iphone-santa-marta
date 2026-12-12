@@ -16,29 +16,10 @@ import {
   X
 } from "lucide-react";
 import { conditions, generations, getWhatsAppUrl } from "@/lib/catalog";
+import IPhoneModel from "@/components/iphone-model";
 
 type Family = "Pro" | "Pro Max";
 
-function SketchfabViewer({ modelId, title, className, loading = "lazy" }: {
-  modelId: string;
-  title: string;
-  className: string;
-  loading?: "eager" | "lazy";
-}) {
-  const src = "https://sketchfab.com/models/" + modelId + "/embed?autostart=1&autospin=0.18&transparent=1&preload=1&ui_infos=0&ui_controls=0&ui_stop=0&ui_hint=0&ui_watermark=0&ui_watermark_link=0&ui_help=0&ui_settings=0&ui_inspector=0&ui_vr=0&ui_fullscreen=0&ui_annotations=0&ui_theme=dark&ui_color=2997ff";
-
-  return (
-    <iframe
-      className={className}
-      src={src}
-      title={title + " · modelo 3D interactivo"}
-      loading={loading}
-      allow="autoplay; fullscreen; xr-spatial-tracking"
-      allowFullScreen
-      referrerPolicy="strict-origin-when-cross-origin"
-    />
-  );
-}
 
 export default function Showroom() {
   const [selected, setSelected] = useState("17");
@@ -51,8 +32,6 @@ export default function Showroom() {
   const generation = generations.find((item) => item.id === selected) ?? generations[2];
   const displayModel = generation.model.replace("Pro", family === "Pro Max" ? "Pro Max" : "Pro");
   const activeCondition = conditions.find((item) => item.title === selectedCondition);
-  const activeModelId = family === "Pro Max" ? generation.sketchfabProMaxId : generation.sketchfabId;
-  const activeModelNotice = family === "Pro Max" ? generation.modelMaxNotice : generation.modelNotice;
   const contactHref = getWhatsAppUrl("Hola, estoy explorando iPhone Santa Marta y quiero conocer las unidades disponibles de " + displayModel + ".");
   const conditionHref = getWhatsAppUrl("Hola, quiero consultar iPhones en condición: " + (selectedCondition ?? "") + ". ¿Qué unidades tienen disponibles?");
 
@@ -143,8 +122,8 @@ export default function Showroom() {
           <div className="stage-ring stage-ring-two" />
           <div className="stage-platform"><span /></div>
           <div className="stage-label stage-label-top"><span /> IPHONE EN 3D · VISTA 360° <b>0{Number(selected) - 14}</b></div>
-          <div className="stage-model-viewer">
-            {!isExpanded && <SketchfabViewer modelId={activeModelId} title={displayModel} className="sketchfab-viewer" loading="eager" />}
+          <div className="stage-model-viewer native-model-viewer">
+            <IPhoneModel color={generation.accent} isMax={family === "Pro Max"} generationId={generation.id} />
             <div className="viewer-instruction"><RotateCw size={14} /> ARRASTRA EL IPHONE PARA GIRARLO</div>
             <button className="viewer-expand-button" type="button" onClick={() => setIsExpanded(true)}>
               <Move3D size={14} /> AMPLIAR EXPERIENCIA 3D <ArrowUpRight size={13} />
@@ -196,9 +175,9 @@ export default function Showroom() {
           <div className="showcase-visual">
             <div className="showcase-orbit" />
             <div className="showcase-glow" />
-            <button className="showcase-photo-button" type="button" onClick={() => setIsExpanded(true)} aria-label={"Ampliar " + displayModel}>
-              <img src={generation.image} alt={generation.imageAlt} loading="lazy" />
-            </button>
+            <div className="showcase-phone-native">
+              <IPhoneModel color={generation.accent} isMax={family === "Pro Max"} generationId={generation.id} />
+            </div>
             <span className="showcase-coordinate">IPHONE SANTA MARTA · COLOMBIA</span>
             <span className="showcase-number">0{Number(selected) - 14}</span>
           </div>
@@ -261,20 +240,6 @@ export default function Showroom() {
         <a className="brand footer-brand" href="#inicio"><span className="brand-mark">i</span><span className="brand-word">IPHONE <i>SANTA MARTA</i></span></a>
         <span>TECNOLOGÍA PARA DESCUBRIR.</span>
         <span>IPHONE SANTA MARTA · SANTA MARTA, COLOMBIA</span>
-        <details className="model-credits">
-          <summary>CRÉDITOS 3D</summary>
-          <div className="model-credits-panel">
-            <p>Modelos 3D de terceros publicados en Sketchfab bajo Creative Commons Attribution. Los modelos son recreaciones independientes, no archivos oficiales de Apple.</p>
-            {generations.map((item) => (
-              <div className="model-credit-row" key={item.id}>
-                <span>{item.model}</span>
-                <a href={item.modelUrl} target="_blank" rel="noreferrer">{item.modelCreator} · Pro</a>
-                <a href={item.modelMaxUrl} target="_blank" rel="noreferrer">{item.modelMaxCreator} · Pro Max</a>
-              </div>
-            ))}
-            <a className="model-license-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">Consultar licencia Creative Commons Attribution 4.0</a>
-          </div>
-        </details>
       </footer>
 
       {isExpanded && (
@@ -284,8 +249,8 @@ export default function Showroom() {
             <div className="modal-topline"><span>IPHONE SANTA MARTA <i>/ EXPLORACIÓN 3D · 360°</i></span><button type="button" onClick={() => setIsExpanded(false)} aria-label="Cerrar"><X size={20} /></button></div>
             <div className="photo-modal-main">
               <div className="modal-photo-stage">
-                <SketchfabViewer modelId={generation.sketchfabId} title={displayModel} className="sketchfab-viewer sketchfab-viewer-large" loading="eager" />
-                <span className="modal-drag-hint"><RotateCw size={14} /> ARRASTRA PARA GIRAR · ACERCA PARA VER DETALLES</span>
+                <IPhoneModel color={generation.accent} isMax={family === "Pro Max"} expanded generationId={generation.id} />
+                <span className="modal-drag-hint"><RotateCw size={14} /> ARRASTRA PARA GIRAR · USA LA RUEDA PARA ACERCAR</span>
               </div>
               <div className="modal-details">
                 <span className="showcase-overline">GENERACIÓN {generation.id} · {family.toUpperCase()}</span>
@@ -294,7 +259,7 @@ export default function Showroom() {
                 <div className="modal-fact"><span>ACABADO DE REFERENCIA</span><b>{generation.finish}</b></div>
                 <div className="modal-fact"><span>GENERACIÓN</span><b>{generation.year}</b></div>
                 <a href={contactHref} target="_blank" rel="noreferrer" className="button button-primary">CONSULTAR ESTE MODELO <ArrowUpRight size={16} /></a>
-                <small className="modal-disclaimer">{activeModelNotice} Es una visualización ilustrativa, no una fotografía de una unidad a la venta. La geometría corresponde a la versión seleccionada; los colores y especificaciones de la unidad real se confirmarán en su ficha.</small>
+                <small className="modal-disclaimer">Modelo 3D original del showroom, renderizado localmente en la página. Es una representación visual de referencia; las fotografías, el estado y las especificaciones de cada unidad real se publicarán en su ficha.</small>
               </div>
             </div>
           </div>
