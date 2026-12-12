@@ -62,7 +62,7 @@ function Device({ color, isMax, onExplore }: Props) {
       <RoundedBox args={[width - 0.14, height - 0.14, 0.025]} radius={0.14} smoothness={8} position={[0, 0, -0.09]}>
         <meshPhysicalMaterial color="#111722" metalness={0.28} roughness={0.14} clearcoat={1} emissive="#0a1424" emissiveIntensity={0.18} />
       </RoundedBox>
-      <RoundedBox args={[0.28, 0.075, 0.012]} radius={0.035} smoothness={6} position={[0, height / 2 - 0.19, -0.078]}>
+      <RoundedBox args={[0.28, 0.075, 0.012]} radius={0.035} smoothness={6} position={[0, height / 2 - 0.19, -0.11]}>
         <meshBasicMaterial color="#05070a" />
       </RoundedBox>
 
