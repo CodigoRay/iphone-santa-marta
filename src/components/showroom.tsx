@@ -10,12 +10,35 @@ import {
   ArrowUpRight,
   Menu,
   MessageCircle,
+  Move3D,
+  RotateCw,
   Sparkles,
   X
 } from "lucide-react";
 import { conditions, generations, getWhatsAppUrl } from "@/lib/catalog";
 
 type Family = "Pro" | "Pro Max";
+
+function SketchfabViewer({ modelId, title, className, loading = "lazy" }: {
+  modelId: string;
+  title: string;
+  className: string;
+  loading?: "eager" | "lazy";
+}) {
+  const src = "https://sketchfab.com/models/" + modelId + "/embed?autostart=1&autospin=0.18&transparent=1&preload=1&ui_infos=0&ui_controls=0&ui_stop=0&ui_hint=2&ui_watermark=1&ui_watermark_link=1&ui_color=2997ff";
+
+  return (
+    <iframe
+      className={className}
+      src={src}
+      title={title + " · modelo 3D interactivo"}
+      loading={loading}
+      allow="autoplay; fullscreen; xr-spatial-tracking"
+      allowFullScreen
+      referrerPolicy="strict-origin-when-cross-origin"
+    />
+  );
+}
 
 export default function Showroom() {
   const [selected, setSelected] = useState("17");
@@ -117,14 +140,17 @@ export default function Showroom() {
           <div className="stage-ring stage-ring-one" />
           <div className="stage-ring stage-ring-two" />
           <div className="stage-platform"><span /></div>
-          <div className="stage-label stage-label-top"><span /> MODELO DE REFERENCIA <b>0{Number(selected) - 14}</b></div>
-          <button className="stage-product-photo" type="button" onClick={() => setIsExpanded(true)} aria-label={"Ampliar fotografía del " + displayModel}>
-            <span className="product-image-panel">
-              <img className="product-photo" src={generation.image} alt={generation.imageAlt} fetchPriority="high" />
-              <span className="photo-caption">VISTA FRONTAL + POSTERIOR</span>
-            </span>
-          </button>
-          <button className="stage-rotate-hint" type="button" onClick={() => setIsExpanded(true)}><Sparkles size={14} /> TOCA PARA VER EN DETALLE <span>·</span> AMPLIAR</button>
+          <div className="stage-label stage-label-top"><span /> IPHONE EN 3D · VISTA 360° <b>0{Number(selected) - 14}</b></div>
+          <div className="stage-model-viewer">
+            {!isExpanded && <SketchfabViewer modelId={generation.sketchfabId} title={displayModel} className="sketchfab-viewer" loading="eager" />}
+            <div className="viewer-instruction"><RotateCw size={14} /> ARRASTRA EL IPHONE PARA GIRARLO</div>
+            <button className="viewer-expand-button" type="button" onClick={() => setIsExpanded(true)}>
+              <Move3D size={14} /> AMPLIAR EXPERIENCIA 3D <ArrowUpRight size={13} />
+            </button>
+          </div>
+          <a className="model-credit" href={generation.modelUrl} target="_blank" rel="noreferrer">
+            Modelo 3D: {generation.modelCreator} · Sketchfab · CC Attribution
+          </a>
           <div className="stage-side-mark"><span className="side-mark-active" /><i /><i /><i /></div>
         </div>
 
@@ -163,7 +189,7 @@ export default function Showroom() {
             <h2>Una generación.<br /><em>Mil formas</em> de sentirla.</h2>
           </div>
           <div className="manifesto-side reveal">
-            <p>Explora los modelos Pro y Pro Max. Descubre sus acabados y observa el diseño real de cada generación antes de elegir tu próximo iPhone.</p>
+            <p>Explora los modelos Pro y Pro Max. Gíralos, acércate y descubre cada detalle antes de elegir tu próximo iPhone.</p>
             <a className="text-link" href="#disponibles">DESCUBRIR UNIDADES <ArrowUpRight size={16} /></a>
           </div>
         </div>
@@ -186,7 +212,7 @@ export default function Showroom() {
               <div><small>ACABADO</small><b>{generation.finish}</b></div>
               <div><small>FORMATO</small><b>{family}</b></div>
             </div>
-            <button className="button button-outline" type="button" onClick={() => setIsExpanded(true)}>VER FOTOGRAFÍA AMPLIADA <ArrowUpRight size={16} /></button>
+            <button className="button button-outline" type="button" onClick={() => setIsExpanded(true)}>EXPLORAR EN 3D <Move3D size={16} /></button>
           </div>
         </div>
       </section>
@@ -239,13 +265,14 @@ export default function Showroom() {
       </footer>
 
       {isExpanded && (
-        <div className="model-modal" role="dialog" aria-modal="true" aria-label={"Fotografía del " + displayModel}>
-          <button className="modal-backdrop" aria-label="Cerrar fotografía" onClick={() => setIsExpanded(false)} />
+        <div className="model-modal" role="dialog" aria-modal="true" aria-label={"Explorar " + displayModel + " en 3D"}>
+          <button className="modal-backdrop" aria-label="Cerrar vista 3D" onClick={() => setIsExpanded(false)} />
           <div className="modal-panel">
-            <div className="modal-topline"><span>IPHONE SANTA MARTA <i>/ {displayModel.toUpperCase()}</i></span><button type="button" onClick={() => setIsExpanded(false)} aria-label="Cerrar"><X size={20} /></button></div>
+            <div className="modal-topline"><span>IPHONE SANTA MARTA <i>/ EXPLORACIÓN 3D · 360°</i></span><button type="button" onClick={() => setIsExpanded(false)} aria-label="Cerrar"><X size={20} /></button></div>
             <div className="photo-modal-main">
               <div className="modal-photo-stage">
-                <img src={generation.image} alt={generation.imageAlt} />
+                <SketchfabViewer modelId={generation.sketchfabId} title={displayModel} className="sketchfab-viewer sketchfab-viewer-large" loading="eager" />
+                <span className="modal-drag-hint"><RotateCw size={14} /> ARRASTRA PARA GIRAR · ACERCA PARA VER DETALLES</span>
               </div>
               <div className="modal-details">
                 <span className="showcase-overline">GENERACIÓN {generation.id} · {family.toUpperCase()}</span>
@@ -253,9 +280,10 @@ export default function Showroom() {
                 <p>{generation.tagline}</p>
                 <div className="modal-fact"><span>ACABADO DE REFERENCIA</span><b>{generation.finish}</b></div>
                 <div className="modal-fact"><span>GENERACIÓN</span><b>{generation.year}</b></div>
-                <div className="modal-fact"><span>UNIDADES REALES</span><b>Consultar disponibilidad</b></div>
+                <div className="modal-fact"><span>MODELO 3D</span><b>{generation.modelCreator} · CC Attribution</b></div>
+                <a href={generation.modelUrl} target="_blank" rel="noreferrer" className="model-source-link">VER AUTOR Y LICENCIA EN SKETCHFAB <ArrowUpRight size={13} /></a>
                 <a href={contactHref} target="_blank" rel="noreferrer" className="button button-primary">CONSULTAR ESTE MODELO <ArrowUpRight size={16} /></a>
-                <small className="modal-disclaimer">Fotografía de referencia del modelo. Las fotos y videos de la unidad específica a la venta se mostrarán en su publicación individual.</small>
+                <small className="modal-disclaimer">{generation.modelNotice} Es una visualización ilustrativa, no una fotografía de una unidad a la venta. Las características exactas se confirmarán en la ficha del equipo.</small>
               </div>
             </div>
           </div>
