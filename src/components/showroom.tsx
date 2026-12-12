@@ -16,7 +16,6 @@ import {
   Sparkles,
   X
 } from "lucide-react";
-import IPhoneModel from "@/components/iphone-model";
 import { conditions, generations, getWhatsAppUrl } from "@/lib/catalog";
 
 type Family = "Pro" | "Pro Max";
@@ -25,11 +24,15 @@ export default function Showroom() {
   const [selected, setSelected] = useState("17");
   const [family, setFamily] = useState<Family>("Pro");
   const [isExpanded, setIsExpanded] = useState(false);
+  const [selectedCondition, setSelectedCondition] = useState<string | null>(null);
   const [mobileMenu, setMobileMenu] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
 
   const generation = generations.find((item) => item.id === selected) ?? generations[2];
   const displayModel = generation.model.replace("Pro", family === "Pro Max" ? "Pro Max" : "Pro");
+  const activeCondition = conditions.find((item) => item.title === selectedCondition);
+  const contactHref = getWhatsAppUrl("Hola, estoy explorando iPhone Santa Marta y quiero conocer las unidades disponibles de " + displayModel + ".");
+  const conditionHref = getWhatsAppUrl("Hola, quiero consultar iPhones en condición: " + (selectedCondition ?? "") + ". ¿Qué unidades tienen disponibles?");
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -63,9 +66,12 @@ export default function Showroom() {
   }, []);
 
   useEffect(() => {
-    if (!isExpanded) return;
+    if (!isExpanded && !selectedCondition) return;
     const handleKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsExpanded(false);
+      if (event.key === "Escape") {
+        setIsExpanded(false);
+        setSelectedCondition(null);
+      }
     };
     window.addEventListener("keydown", handleKey);
     document.body.style.overflow = "hidden";
@@ -73,9 +79,7 @@ export default function Showroom() {
       window.removeEventListener("keydown", handleKey);
       document.body.style.overflow = "";
     };
-  }, [isExpanded]);
-
-  const contactHref = getWhatsAppUrl("Hola, estoy explorando iPhone Santa Marta y quiero conocer las unidades disponibles de " + displayModel + ".");
+  }, [isExpanded, selectedCondition]);
 
   return (
     <main ref={heroRef} className="site-shell">
@@ -116,11 +120,14 @@ export default function Showroom() {
           <div className="stage-ring stage-ring-one" />
           <div className="stage-ring stage-ring-two" />
           <div className="stage-platform"><span /></div>
-          <div className="stage-label stage-label-top"><span /> OBJETO DE EXPLORACIÓN <b>0{Number(selected) - 14}</b></div>
-          <div className="stage-product" onDoubleClick={() => setIsExpanded(true)} role="button" tabIndex={0} aria-label={"Abrir " + displayModel + " en vista ampliada"} onKeyDown={(event) => { if (event.key === "Enter") setIsExpanded(true); }}>
-            <IPhoneModel color={generation.accent} isMax={family === "Pro Max"} onExplore={() => setIsExpanded(true)} />
-          </div>
-          <button className="stage-rotate-hint" type="button" onClick={() => setIsExpanded(true)}><RotateCw size={14} /> ARRASTRA PARA GIRAR <span>·</span> TOCA PARA AMPLIAR</button>
+          <div className="stage-label stage-label-top"><span /> MODELO DE REFERENCIA <b>0{Number(selected) - 14}</b></div>
+          <button className="stage-product-photo" type="button" onClick={() => setIsExpanded(true)} aria-label={"Ampliar fotografía del " + displayModel}>
+            <span className="product-image-panel">
+              <img className="product-photo" src={generation.image} alt={generation.imageAlt} fetchPriority="high" />
+              <span className="photo-caption">VISTA FRONTAL + POSTERIOR</span>
+            </span>
+          </button>
+          <button className="stage-rotate-hint" type="button" onClick={() => setIsExpanded(true)}><Sparkles size={14} /> TOCA PARA VER EN DETALLE <span>·</span> AMPLIAR</button>
           <div className="stage-side-mark"><span className="side-mark-active" /><i /><i /><i /></div>
         </div>
 
@@ -143,7 +150,7 @@ export default function Showroom() {
                 onClick={() => setSelected(item.id)}
                 aria-pressed={selected === item.id}
               >
-                <span className="generation-mini-phone" style={{ "--phone-accent": item.accent } as CSSProperties & { ["--phone-accent"]: string }}><i /><b /><b /><b /></span>
+                <span className="generation-mini-photo"><img src={item.image} alt="" loading="lazy" /></span>
                 <span className="generation-card-copy"><small>iPhone</small><strong>{item.id} Pro</strong></span>
                 <span className="generation-arrow"><ArrowUpRight size={15} /></span>
               </button>
@@ -159,7 +166,7 @@ export default function Showroom() {
             <h2>Una generación.<br /><em>Mil formas</em> de sentirla.</h2>
           </div>
           <div className="manifesto-side reveal">
-            <p>Explora los modelos Pro y Pro Max. Gíralos, acércate y descubre cada detalle antes de elegir tu próximo iPhone.</p>
+            <p>Explora los modelos Pro y Pro Max. Descubre sus acabados y observa el diseño real de cada generación antes de elegir tu próximo iPhone.</p>
             <a className="text-link" href="#disponibles">DESCUBRIR UNIDADES <ArrowUpRight size={16} /></a>
           </div>
         </div>
@@ -167,10 +174,10 @@ export default function Showroom() {
           <div className="showcase-visual">
             <div className="showcase-orbit" />
             <div className="showcase-glow" />
-            <div className="showcase-phone">
-              <IPhoneModel color={generation.accent} isMax={family === "Pro Max"} onExplore={() => setIsExpanded(true)} />
-            </div>
-            <span className="showcase-coordinate">11°14' N / 74°12' W</span>
+            <button className="showcase-photo-button" type="button" onClick={() => setIsExpanded(true)} aria-label={"Ampliar " + displayModel}>
+              <img src={generation.image} alt={generation.imageAlt} loading="lazy" />
+            </button>
+            <span className="showcase-coordinate">IPHONE SANTA MARTA · COLOMBIA</span>
             <span className="showcase-number">0{Number(selected) - 14}</span>
           </div>
           <div className="showcase-copy">
@@ -182,7 +189,7 @@ export default function Showroom() {
               <div><small>ACABADO</small><b>{generation.finish}</b></div>
               <div><small>FORMATO</small><b>{family}</b></div>
             </div>
-            <button className="button button-outline" type="button" onClick={() => setIsExpanded(true)}>EXPLORAR EN 3D <Move3D size={16} /></button>
+            <button className="button button-outline" type="button" onClick={() => setIsExpanded(true)}>VER FOTOGRAFÍA AMPLIADA <ArrowUpRight size={16} /></button>
           </div>
         </div>
       </section>
@@ -191,17 +198,23 @@ export default function Showroom() {
         <div className="section-kicker reveal"><span>02</span> / ENCUENTRA TU UNIDAD</div>
         <div className="condition-heading reveal">
           <h2>Tu próximo iPhone,<br /><em>a tu manera.</em></h2>
-          <p>Una buena elección empieza con información clara. Explora las condiciones de los equipos que publicaremos.</p>
+          <p>Una buena elección empieza con información clara. Selecciona cómo prefieres recibir tu próximo equipo.</p>
         </div>
         <div className="condition-grid">
           {conditions.map((condition, index) => (
-            <article className="condition-card reveal" key={condition.title}>
+            <button
+              className="condition-card reveal"
+              key={condition.title}
+              type="button"
+              onClick={() => setSelectedCondition(condition.title)}
+              aria-label={"Explorar iPhones " + condition.title}
+            >
               <span className="condition-index">0{index + 1}</span>
-              <div className="condition-symbol"><span>{index === 0 ? "N" : index === 1 ? "↗" : index === 2 ? "↻" : "◈"}</span></div>
-              <h3>{condition.title}</h3>
-              <p>{condition.description}</p>
-              <span className="condition-status"><i /> CATÁLOGO EN PREPARACIÓN</span>
-            </article>
+              <span className="condition-symbol"><span>{index === 0 ? "N" : index === 1 ? "↗" : index === 2 ? "↻" : "◈"}</span></span>
+              <strong>{condition.title}</strong>
+              <span className="condition-description">{condition.description}</span>
+              <span className="condition-status"><i /> EXPLORAR OPCIÓN <ArrowUpRight size={12} /></span>
+            </button>
           ))}
         </div>
         <div className="inventory-note reveal">
@@ -229,26 +242,44 @@ export default function Showroom() {
       </footer>
 
       {isExpanded && (
-        <div className="model-modal" role="dialog" aria-modal="true" aria-label={"Explorar " + displayModel}>
-          <button className="modal-backdrop" aria-label="Cerrar vista" onClick={() => setIsExpanded(false)} />
+        <div className="model-modal" role="dialog" aria-modal="true" aria-label={"Fotografía del " + displayModel}>
+          <button className="modal-backdrop" aria-label="Cerrar fotografía" onClick={() => setIsExpanded(false)} />
           <div className="modal-panel">
-            <div className="modal-topline"><span>IPHONE SANTA MARTA <i>/ EXPLORACIÓN 3D</i></span><button type="button" onClick={() => setIsExpanded(false)} aria-label="Cerrar"><X size={20} /></button></div>
-            <div className="modal-main">
-              <div className="modal-model-stage">
-                <div className="modal-halo" />
-                <IPhoneModel color={generation.accent} isMax={family === "Pro Max"} expanded onExplore={() => setIsExpanded(false)} />
-                <span className="modal-drag-hint"><RotateCw size={14} /> ARRASTRA PARA GIRAR · USA DOS DEDOS PARA ACERCAR</span>
+            <div className="modal-topline"><span>IPHONE SANTA MARTA <i>/ {displayModel.toUpperCase()}</i></span><button type="button" onClick={() => setIsExpanded(false)} aria-label="Cerrar"><X size={20} /></button></div>
+            <div className="photo-modal-main">
+              <div className="modal-photo-stage">
+                <img src={generation.image} alt={generation.imageAlt} />
               </div>
               <div className="modal-details">
                 <span className="showcase-overline">GENERACIÓN {generation.id} · {family.toUpperCase()}</span>
                 <h2>{displayModel}</h2>
                 <p>{generation.tagline}</p>
                 <div className="modal-fact"><span>ACABADO DE REFERENCIA</span><b>{generation.finish}</b></div>
-                <div className="modal-fact"><span>AÑO / GENERACIÓN</span><b>{generation.year}</b></div>
-                <div className="modal-fact"><span>UNIDADES REALES</span><b>Consulta disponibilidad</b></div>
+                <div className="modal-fact"><span>GENERACIÓN</span><b>{generation.year}</b></div>
+                <div className="modal-fact"><span>UNIDADES REALES</span><b>Consultar disponibilidad</b></div>
                 <a href={contactHref} target="_blank" rel="noreferrer" className="button button-primary">CONSULTAR ESTE MODELO <ArrowUpRight size={16} /></a>
-                <small className="modal-disclaimer">Modelo 3D ilustrativo para explorar el diseño. El color, especificaciones y estado de cada unidad se confirmarán en su ficha real.</small>
+                <small className="modal-disclaimer">Fotografía de referencia del modelo. Las fotos y videos de la unidad específica a la venta se mostrarán en su publicación individual.</small>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {activeCondition && (
+        <div className="model-modal condition-modal" role="dialog" aria-modal="true" aria-label={"Categoría " + activeCondition.title}>
+          <button className="modal-backdrop" aria-label="Cerrar categoría" onClick={() => setSelectedCondition(null)} />
+          <div className="condition-modal-panel">
+            <div className="modal-topline"><span>IPHONE SANTA MARTA <i>/ CONDICIÓN DEL EQUIPO</i></span><button type="button" onClick={() => setSelectedCondition(null)} aria-label="Cerrar"><X size={20} /></button></div>
+            <div className="condition-modal-content">
+              <span className="showcase-overline">ELIGE CON TRANQUILIDAD</span>
+              <h2>{activeCondition.title}</h2>
+              <p>{activeCondition.detail}</p>
+              <div className="condition-modal-info">
+                <Sparkles size={19} />
+                <div><b>Consulta las unidades disponibles</b><span>El catálogo de esta categoría se está preparando. Escríbenos y te confirmaremos los equipos reales, su estado y sus fotografías.</span></div>
+              </div>
+              <a href={conditionHref} target="_blank" rel="noreferrer" className="button button-primary"><MessageCircle size={17} /> PREGUNTAR POR {activeCondition.title.toUpperCase()} <ArrowUpRight size={16} /></a>
+              <button className="condition-modal-back" type="button" onClick={() => setSelectedCondition(null)}>VOLVER A LAS CATEGORÍAS</button>
             </div>
           </div>
         </div>
