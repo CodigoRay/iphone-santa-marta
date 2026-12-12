@@ -46,6 +46,7 @@ export default function Showroom() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const generation = generations.find((item) => item.id === selectedGeneration) ?? generations[3];
+  const generationIndex = generations.findIndex((item) => item.id === selectedGeneration);
   const color = generation.colors.find((item) => item.name === selectedColor) ?? generation.colors[0];
   const phoneImageStyle = { "--phone-image-filter": color?.imageFilter ?? "none" } as CSSProperties & { ["--phone-image-filter"]: string };
   const compareLeft = generations.find((item) => item.id === compareA) ?? generations[0];
@@ -175,13 +176,13 @@ export default function Showroom() {
         <div className="intro-product-wrap">
           <div className="intro-product-glow" />
           <div className="intro-product-image-shell" style={phoneImageStyle}>
-            <img src={generation.image} alt={generation.imageAlt} className="intro-product-image" />
+            <img src={generation.image} alt={generation.model + " en acabado " + color.name + ", previsualización visual."} className="intro-product-image" />
           </div>
           <div className="intro-product-caption">
             <span>GENERACIÓN {generation.id} · {generation.year}</span>
             <strong>{selectedVariant}</strong>
           </div>
-          <div className="intro-index">01 <span>/ 04</span></div>
+          <div className="intro-index">{String(generationIndex + 1).padStart(2, "0")} <span>/ 04</span></div>
         </div>
 
         <a href="#modelos" className="hero-scroll-cue"><span /> Desliza para explorar</a>
@@ -240,7 +241,7 @@ export default function Showroom() {
           </div>
           <div className="generation-selected-visual" style={{ "--generation-accent": color?.hex ?? generation.accent, "--phone-image-filter": color?.imageFilter ?? "none" } as CSSProperties & { ["--generation-accent"]: string; ["--phone-image-filter"]: string }}>
             <div className="selected-visual-glow" />
-            <img src={generation.image} alt={generation.imageAlt} loading="lazy" />
+            <img src={generation.image} alt={generation.model + " en acabado " + color.name + ", imagen de referencia."} loading="lazy" />
             <span className="visual-side-label">{generation.imageNote}</span>
           </div>
         </div>
@@ -316,7 +317,7 @@ export default function Showroom() {
             </button>
           ))}
         </div>
-        <p className="color-note">Los acabados pueden variar según la versión y la unidad. Confirma el color exacto en las fotografías del equipo publicado.</p>
+        <p className="color-note">Esta es una previsualización de color aplicada a la imagen de referencia. El tono exacto puede variar; confírmalo en las fotografías reales de cada unidad.</p>
       </section>
 
       <section className="condition-story" id="condiciones">
