@@ -52,8 +52,6 @@ export default function Showroom() {
   const displayModel = generation.model.replace("Pro", family === "Pro Max" ? "Pro Max" : "Pro");
   const activeCondition = conditions.find((item) => item.title === selectedCondition);
   const activeModelId = family === "Pro Max" ? generation.sketchfabProMaxId : generation.sketchfabId;
-  const activeModelCreator = family === "Pro Max" ? generation.modelMaxCreator : generation.modelCreator;
-  const activeModelUrl = family === "Pro Max" ? generation.modelMaxUrl : generation.modelUrl;
   const activeModelNotice = family === "Pro Max" ? generation.modelMaxNotice : generation.modelNotice;
   const contactHref = getWhatsAppUrl("Hola, estoy explorando iPhone Santa Marta y quiero conocer las unidades disponibles de " + displayModel + ".");
   const conditionHref = getWhatsAppUrl("Hola, quiero consultar iPhones en condición: " + (selectedCondition ?? "") + ". ¿Qué unidades tienen disponibles?");
@@ -295,8 +293,6 @@ export default function Showroom() {
                 <p>{generation.tagline}</p>
                 <div className="modal-fact"><span>ACABADO DE REFERENCIA</span><b>{generation.finish}</b></div>
                 <div className="modal-fact"><span>GENERACIÓN</span><b>{generation.year}</b></div>
-                <div className="modal-fact"><span>MODELO 3D</span><b>{activeModelCreator} · CC Attribution</b></div>
-                <a href={generation.modelUrl} target="_blank" rel="noreferrer" className="model-source-link">VER AUTOR Y LICENCIA EN SKETCHFAB <ArrowUpRight size={13} /></a>
                 <a href={contactHref} target="_blank" rel="noreferrer" className="button button-primary">CONSULTAR ESTE MODELO <ArrowUpRight size={16} /></a>
                 <small className="modal-disclaimer">{activeModelNotice} Es una visualización ilustrativa, no una fotografía de una unidad a la venta. La geometría corresponde a la versión seleccionada; los colores y especificaciones de la unidad real se confirmarán en su ficha.</small>
               </div>
