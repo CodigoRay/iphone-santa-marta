@@ -30,7 +30,7 @@ Los modelos son recreaciones independientes publicadas en Sketchfab bajo Creativ
 
 Los modelos de iPhone 18 Pro y 18 Pro Max son conceptuales/no oficiales. La representación 3D es ilustrativa y no sustituye las fotos o videos de la unidad real que se publique.
 
-Sketchfab sirve el visor en un iframe transparente con interacción de giro. La transparencia se configura con \`transparent=1\`; el giro automático se configura con \`autospin\`. Se deja visible la marca de agua y se muestra atribución enlazada a cada creador.
+Sketchfab sirve el visor en un iframe transparente con interacción de giro. La transparencia se configura con \`transparent=1\`; el giro automático se configura con \`autospin\`. La atribución se conserva en el apartado discreto de créditos del pie de página. Sketchfab reserva la eliminación completa de la marca de agua (white label) para planes Premium o Enterprise; por eso el parámetro ui_watermark=0 puede no aplicarse en planes inferiores.
 
 ## Despliegue recomendado: Vercel
 
