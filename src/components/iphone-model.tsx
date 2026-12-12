@@ -14,7 +14,7 @@ type Props = {
 function CameraLens({ position }: { position: [number, number, number] }) {
   return (
     <group position={position}>
-      <mesh>
+      <mesh rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[0.145, 0.145, 0.045, 40]} />
         <meshStandardMaterial color="#101318" metalness={0.9} roughness={0.2} />
       </mesh>
@@ -59,10 +59,9 @@ function Device({ color, isMax, onExplore }: Props) {
         <meshStandardMaterial color="#12161d" />
       </mesh>
 
-      <mesh position={[0, -0.04, -0.091]}>
-        <planeGeometry args={[width - 0.16, height - 0.17]} />
-        <meshPhysicalMaterial color="#111722" metalness={0.25} roughness={0.17} clearcoat={1} />
-      </mesh>
+      <RoundedBox args={[width - 0.14, height - 0.14, 0.025]} radius={0.14} smoothness={8} position={[0, 0, -0.09]}>
+        <meshPhysicalMaterial color="#111722" metalness={0.28} roughness={0.14} clearcoat={1} emissive="#0a1424" emissiveIntensity={0.18} />
+      </RoundedBox>
       <RoundedBox args={[0.28, 0.075, 0.012]} radius={0.035} smoothness={6} position={[0, height / 2 - 0.19, -0.078]}>
         <meshBasicMaterial color="#05070a" />
       </RoundedBox>
