@@ -22,7 +22,8 @@ import {
   generations,
   getModelSlug,
   getWhatsAppUrl,
-  inventory
+  inventory,
+  iphoneModels
 } from "@/lib/catalog";
 
 const WHATSAPP_BASE_MESSAGE = "Hola, estoy visitando iPhone Santa Marta y quiero conocer los modelos disponibles.";
@@ -41,16 +42,18 @@ export default function Showroom() {
   const [selectedVariant, setSelectedVariant] = useState("iPhone 18 Pro");
   const [selectedColor, setSelectedColor] = useState("Borgoña");
   const [selectedCondition, setSelectedCondition] = useState("Todas");
-  const [compareA, setCompareA] = useState("15");
-  const [compareB, setCompareB] = useState("18");
+  const [compareA, setCompareA] = useState("iphone-15-pro");
+  const [compareB, setCompareB] = useState("iphone-18-pro-max");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const generation = generations.find((item) => item.id === selectedGeneration) ?? generations[3];
   const generationIndex = generations.findIndex((item) => item.id === selectedGeneration);
-  const color = generation.colors.find((item) => item.name === selectedColor) ?? generation.colors[0];
+  const selectedModel = iphoneModels.find((item) => item.name === selectedVariant) ?? iphoneModels.find((item) => item.generation === selectedGeneration);
+  const modelColors = selectedModel?.colors ?? generation.colors;
+  const color = modelColors.find((item) => item.name === selectedColor) ?? modelColors[0];
   const phoneImageStyle = { "--phone-image-filter": color?.imageFilter ?? "none" } as CSSProperties & { ["--phone-image-filter"]: string };
-  const compareLeft = generations.find((item) => item.id === compareA) ?? generations[0];
-  const compareRight = generations.find((item) => item.id === compareB) ?? generations[3];
+  const compareLeft = iphoneModels.find((item) => item.slug === compareA) ?? iphoneModels[2];
+  const compareRight = iphoneModels.find((item) => item.slug === compareB) ?? iphoneModels[13];
 
   const filteredInventory = useMemo(() => inventory.filter((unit) => {
     return selectedCondition === "Todas" || unit.condition === selectedCondition;
@@ -108,9 +111,16 @@ export default function Showroom() {
     const next = generations.find((item) => item.id === id);
     if (!next) return;
     setSelectedGeneration(id);
-    const defaultVariant = next.variants.find((variant) => variant.includes("Pro")) ?? next.variants[0];
+    const defaultVariant = next.variants.find((variant) => variant.endsWith(" Pro")) ?? next.variants[0];
     setSelectedVariant(defaultVariant);
-    setSelectedColor(next.colors[0]?.name ?? "");
+    const nextModel = iphoneModels.find((item) => item.name === defaultVariant);
+    setSelectedColor(nextModel?.colors[0]?.name ?? next.colors[0]?.name ?? "");
+  }
+
+  function chooseVariant(variant: string) {
+    setSelectedVariant(variant);
+    const nextModel = iphoneModels.find((item) => item.name === variant);
+    setSelectedColor(nextModel?.colors[0]?.name ?? "");
   }
 
   function chooseCondition(title: string) {
@@ -228,7 +238,7 @@ export default function Showroom() {
                   key={variant}
                   href={"/iphone/" + getModelSlug(generation.id, variant)}
                   className={selectedVariant === variant ? "variant-pill selected" : "variant-pill"}
-                  onClick={() => setSelectedVariant(variant)}
+                  onClick={() => chooseVariant(variant)}
                 >
                   {variant === generation.model ? "Normal" : variant.replace(generation.model + " ", "")}
                   <ArrowUpRight size={13} />
@@ -302,7 +312,7 @@ export default function Showroom() {
           </div>
         </div>
         <div className="color-picker">
-          {generation.colors.map((item) => (
+          {modelColors.map((item) => (
             <button
               key={item.name}
               type="button"
@@ -394,44 +404,62 @@ export default function Showroom() {
 
       <section className="compare-story" id="comparar">
         <div className="compare-heading" data-reveal>
-          <span className="section-eyebrow">COMPARA GENERACIONES</span>
-          <h2>Encuentra tu<br /><em>mejor versión.</em></h2>
-          <p>Compara las familias disponibles y consulta qué unidades reales tenemos para cada generación.</p>
+          <span className="section-eyebrow">COMPARA MODELOS EXACTOS</span>
+          <h2>Dos modelos.<br /><em>Una decisión clara.</em></h2>
+          <p>Elige dos versiones concretas y compara sus especificaciones oficiales: pantalla, chip, cámaras, materiales, capacidad y peso.</p>
         </div>
         <div className="compare-selectors">
           <label>
             <span>PRIMER MODELO</span>
             <select value={compareA} onChange={(event) => setCompareA(event.target.value)}>
-              {generations.map((item) => <option value={item.id} key={item.id}>{item.model} · {item.year}</option>)}
+              {iphoneModels.map((item) => <option value={item.slug} key={item.slug}>{item.name} · {item.year}</option>)}
             </select>
           </label>
           <span className="compare-vs">VS</span>
           <label>
             <span>SEGUNDO MODELO</span>
             <select value={compareB} onChange={(event) => setCompareB(event.target.value)}>
-              {generations.map((item) => <option value={item.id} key={item.id}>{item.model} · {item.year}</option>)}
+              {iphoneModels.map((item) => <option value={item.slug} key={item.slug}>{item.name} · {item.year}</option>)}
             </select>
           </label>
         </div>
-        <div className="compare-table">
-          <div className="compare-column">
-            <span>{compareLeft.year}</span>
-            <h3>{compareLeft.model} Pro</h3>
-            <div className="compare-product-image"><img src={compareLeft.image} alt={compareLeft.imageAlt} loading="lazy" /></div>
-            <div className="compare-row"><small>VERSIONES</small><strong>{compareLeft.variants.join(" · ")}</strong></div>
-            <div className="compare-row"><small>ACABADOS DE REFERENCIA</small><strong>{compareLeft.colors.map((item) => item.name).join(" · ")}</strong></div>
-            <Link href={"/iphone/" + getModelSlug(compareLeft.id, compareLeft.variants.find((item) => item.includes("Pro")) ?? compareLeft.variants[0])} className="underlined-link">Explorar modelo <ArrowUpRight size={14} /></Link>
-          </div>
-          <div className="compare-column">
-            <span>{compareRight.year}</span>
-            <h3>{compareRight.model} Pro</h3>
-            <div className="compare-product-image"><img src={compareRight.image} alt={compareRight.imageAlt} loading="lazy" /></div>
-            <div className="compare-row"><small>VERSIONES</small><strong>{compareRight.variants.join(" · ")}</strong></div>
-            <div className="compare-row"><small>ACABADOS DE REFERENCIA</small><strong>{compareRight.colors.map((item) => item.name).join(" · ")}</strong></div>
-            <Link href={"/iphone/" + getModelSlug(compareRight.id, compareRight.variants.find((item) => item.includes("Pro")) ?? compareRight.variants[0])} className="underlined-link">Explorar modelo <ArrowUpRight size={14} /></Link>
-          </div>
+
+        <div className="compare-table exact-model-compare">
+          {[compareLeft, compareRight].map((model, index) => (
+            <article className="compare-column exact-model-card" key={model.slug}>
+              <div className="compare-model-kicker">
+                <span>{model.year} · {model.family.toUpperCase()}</span>
+                <span>MODELO {index === 0 ? "01" : "02"}</span>
+              </div>
+              <h3>{model.name}</h3>
+              <p className="compare-model-description">{model.shortDescription}</p>
+              <div className="compare-facts">
+                <div className="compare-row"><small>PANTALLA</small><strong>{model.display}</strong></div>
+                <div className="compare-row"><small>FRECUENCIA</small><strong>{model.refreshRate}</strong></div>
+                <div className="compare-row"><small>PROCESADOR</small><strong>{model.chip}</strong></div>
+                <div className="compare-row"><small>CÁMARAS TRASERAS</small><strong>{model.rearCamera}</strong></div>
+                <div className="compare-row"><small>CÁMARA FRONTAL</small><strong>{model.frontCamera}</strong></div>
+                <div className="compare-row"><small>MATERIALES</small><strong>{model.materials}</strong></div>
+                <div className="compare-row"><small>CAPACIDADES</small><strong>{model.storage.join(" · ")}</strong></div>
+                <div className="compare-row"><small>COLORES DE FÁBRICA</small><strong>{model.colors.map((item) => item.name).join(" · ")}</strong></div>
+                <div className="compare-row"><small>PESO</small><strong>{model.weight}</strong></div>
+                <div className="compare-row"><small>DIMENSIONES</small><strong>{model.dimensions}</strong></div>
+                <div className="compare-row"><small>RESISTENCIA</small><strong>{model.waterResistance}</strong></div>
+              </div>
+              <p className="compare-model-note">{model.comparisonNote}</p>
+              <a href={model.sourceUrl} target="_blank" rel="noreferrer" className="underlined-link">
+                Ver especificaciones oficiales <ArrowUpRight size={14} />
+              </a>
+              <Link href={"/iphone/" + model.slug} className="compare-detail-link">
+                Explorar {model.name} <ArrowUpRight size={14} />
+              </Link>
+            </article>
+          ))}
         </div>
-        <p className="compare-note">Esta comparación organiza generaciones y acabados de referencia. Las capacidades, precios y condiciones se confirman en las fichas de cada unidad.</p>
+        <p className="compare-note">
+          Datos técnicos del fabricante. Las capacidades, colores y características pueden variar según el modelo y la región.
+          El precio, batería, condición y disponibilidad de venta se muestran únicamente en la ficha de cada unidad real.
+        </p>
       </section>
 
       <section className="final-cta">
