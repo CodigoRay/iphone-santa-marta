@@ -753,3 +753,33 @@ a { color: inherit; text-decoration: none; }
   .modal-drag-hint { left: 50%; max-width: calc(100% - 20px); white-space: normal; text-align: center; font-size: 6px; bottom: 13px; }
   .model-source-link { margin-top: 12px; }
 }
+
+
+/* Layer order: keep the 3D object above the metallic room, but keep controls reachable */
+.stage-label { z-index: 7; }
+.stage-side-mark { z-index: 7; }
+.stage-model-viewer {
+  background: transparent;
+}
+.stage-model-viewer iframe {
+  background: transparent !important;
+  color-scheme: normal;
+}
+.viewer-instruction,
+.viewer-expand-button,
+.model-credit {
+  z-index: 8;
+}
+.sketchfab-viewer {
+  background: transparent !important;
+  color-scheme: normal;
+}
+.modal-photo-stage .sketchfab-viewer {
+  z-index: 1;
+}
+.modal-drag-hint { z-index: 4; }
+
+@media (max-width: 640px) {
+  .stage-label { z-index: 7; }
+  .model-credit { max-width: 70%; }
+}
