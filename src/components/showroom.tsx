@@ -225,7 +225,7 @@ export default function Showroom() {
       <footer className="footer">
         <a className="brand footer-brand" href="#inicio"><span className="brand-mark">i</span><span className="brand-word">IPHONE <i>SANTA MARTA</i></span></a>
         <span>TECNOLOGÍA PARA DESCUBRIR.</span>
-        <span>© {new Date().getFullYear()} IPHONE SANTA MARTA</span>
+        <span>IPHONE SANTA MARTA · SANTA MARTA, COLOMBIA</span>
       </footer>
 
       {isExpanded && (
