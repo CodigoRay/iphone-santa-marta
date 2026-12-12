@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -184,7 +185,7 @@ export default function Showroom() {
           </div>
           <div className="intro-product-caption">
             <span>GENERACIÓN {generation.id} · {generation.year}</span>
-            <strong>{generation.model} Pro</strong>
+            <strong>{selectedVariant}</strong>
           </div>
           <div className="intro-index">01 <span>/ 04</span></div>
         </div>
@@ -234,7 +235,7 @@ export default function Showroom() {
                   className={selectedVariant === variant ? "variant-pill selected" : "variant-pill"}
                   onClick={() => setSelectedVariant(variant)}
                 >
-                  {variant.replace("iPhone " + generation.id + " ", "") || "Normal"}
+                  {variant === generation.model ? "Normal" : variant.replace(generation.model + " ", "")}
                   <ArrowUpRight size={13} />
                 </Link>
               ))}
@@ -243,7 +244,7 @@ export default function Showroom() {
               Explorar {selectedVariant} <ArrowUpRight size={15} />
             </Link>
           </div>
-          <div className="generation-selected-visual" style={{ "--generation-accent": color?.hex ?? generation.accent } as React.CSSProperties}>
+          <div className="generation-selected-visual" style={{ "--generation-accent": color?.hex ?? generation.accent } as CSSProperties}>
             <div className="selected-visual-glow" />
             <img src={generation.image} alt={generation.imageAlt} loading="lazy" />
             <span className="visual-side-label">{generation.imageNote}</span>
@@ -295,7 +296,7 @@ export default function Showroom() {
           <h2>Un color que<br /><em>habla de ti.</em></h2>
           <p>Selecciona un acabado de referencia para explorar la paleta de {generation.model} Pro.</p>
         </div>
-        <div className="color-stage" style={{ "--selected-color": color?.hex ?? generation.accent } as React.CSSProperties} data-reveal>
+        <div className="color-stage" style={{ "--selected-color": color?.hex ?? generation.accent } as CSSProperties} data-reveal>
           <div className="color-stage-halo" />
           <div className="color-stage-product">
             <img src={generation.image} alt={generation.imageAlt} loading="lazy" />
