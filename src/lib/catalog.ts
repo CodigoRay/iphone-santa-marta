@@ -14,6 +14,10 @@ export type Generation = {
   modelCreator: string;
   modelUrl: string;
   modelNotice: string;
+  sketchfabProMaxId: string;
+  modelMaxCreator: string;
+  modelMaxUrl: string;
+  modelMaxNotice: string;
 };
 
 export const generations: Generation[] = [
@@ -32,7 +36,11 @@ export const generations: Generation[] = [
     sketchfabId: "9e045e469d514fea9dda2ccd161f5fa3",
     modelCreator: "Sketcher",
     modelUrl: "https://sketchfab.com/3d-models/iphone-15-pro-9e045e469d514fea9dda2ccd161f5fa3",
-    modelNotice: "Modelo 3D de la generación 15 Pro, recreación independiente."
+    modelNotice: "Modelo 3D no oficial de la generación 15 Pro.",
+    sketchfabProMaxId: "5b7b35513a154ac69619dc2b2fe15686",
+    modelMaxCreator: "MajdyModels",
+    modelMaxUrl: "https://sketchfab.com/3d-models/iphone-15-pro-max-5b7b35513a154ac69619dc2b2fe15686",
+    modelMaxNotice: "Modelo 3D no oficial de la generación 15 Pro Max."
   },
   {
     id: "16",
@@ -49,7 +57,11 @@ export const generations: Generation[] = [
     sketchfabId: "96be8c7e49fa4f949855db3e7f2e64e0",
     modelCreator: "tranminhluan",
     modelUrl: "https://sketchfab.com/3d-models/iphone-16-pro-96be8c7e49fa4f949855db3e7f2e64e0",
-    modelNotice: "Modelo 3D de la generación 16 Pro, recreación independiente."
+    modelNotice: "Modelo 3D no oficial de la generación 16 Pro.",
+    sketchfabProMaxId: "41a071ae12794b668502f58d1e0fd1a3",
+    modelMaxCreator: "MajdyModels",
+    modelMaxUrl: "https://sketchfab.com/3d-models/iphone-16-pro-max-41a071ae12794b668502f58d1e0fd1a3",
+    modelMaxNotice: "Modelo 3D no oficial de la generación 16 Pro Max."
   },
   {
     id: "17",
@@ -66,7 +78,11 @@ export const generations: Generation[] = [
     sketchfabId: "4541aa8a28324b33a2baaf81d263aaec",
     modelCreator: "Ranguel",
     modelUrl: "https://sketchfab.com/3d-models/iphone-17-pro-4541aa8a28324b33a2baaf81d263aaec",
-    modelNotice: "Modelo 3D de la generación 17 Pro, recreación independiente."
+    modelNotice: "Modelo 3D no oficial de la generación 17 Pro.",
+    sketchfabProMaxId: "66809964eff043a39d553c3795995008",
+    modelMaxCreator: "Ranguel",
+    modelMaxUrl: "https://sketchfab.com/3d-models/phone-17-pro-max-66809964eff043a39d553c3795995008",
+    modelMaxNotice: "Modelo 3D conceptual y no oficial de la generación 17 Pro Max."
   },
   {
     id: "18",
@@ -83,7 +99,11 @@ export const generations: Generation[] = [
     sketchfabId: "277f42d6bdd14cf08b47079311575ecb",
     modelCreator: "Ranguel",
     modelUrl: "https://sketchfab.com/3d-models/iphone-18-277f42d6bdd14cf08b47079311575ecb",
-    modelNotice: "Modelo conceptual no oficial de iPhone 18; no representa una unidad comercial verificada."
+    modelNotice: "Modelo conceptual y no oficial de iPhone 18 Pro.",
+    sketchfabProMaxId: "00c7189b1cb84cc79dc4d919400f3f03",
+    modelMaxCreator: "Ranguel",
+    modelMaxUrl: "https://sketchfab.com/3d-models/iphone-18-pro-max-00c7189b1cb84cc79dc4d919400f3f03",
+    modelMaxNotice: "Modelo conceptual y no oficial de iPhone 18 Pro Max."
   }
 ];
 
