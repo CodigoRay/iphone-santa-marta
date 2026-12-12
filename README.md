@@ -1,44 +1,67 @@
 # iPhone Santa Marta
 
-Sitio editorial y catálogo de iPhone para iPhone Santa Marta, Santa Marta, Colombia.
+Showroom editorial y catálogo especializado en iPhone para Santa Marta, Colombia.
 
-## Experiencia
+## Experiencia de producto
 
-- Navegación principal y subnavegación de modelos.
-- Presentación editorial con escenas de producto.
-- Selector entre generaciones 15, 16, 17 y 18.
-- Navegación a páginas individuales por variante.
-- Apartados de diseño, cámaras y acabados.
-- Selector de colores de referencia (no cambia las fotografías del equipo).
-- Categorías: nuevos, usados como nuevos, reacondicionados y de exhibición.
+- Navegación principal y secundaria enfocada exclusivamente en iPhone.
+- Portada editorial con generaciones y variantes.
+- Selector de generaciones y versiones: Normal, Plus, Pro y Pro Max cuando el modelo existe.
+- Secciones visuales de diseño, cámaras y acabados.
+- Selectores interactivos de colores por modelo exacto.
+- Página individual por variante: \`/iphone/[slug]\`.
+- Comparador de dos modelos exactos con especificaciones técnicas.
+- Fichas compartibles por unidad física: \`/iphone/unidad/[slug]\`.
 - Inventario con filtros por condición.
-- Página compartible por unidad: \`/iphone/unidad/[slug]\`.
-- Comparador visual de generaciones.
-- Enlaces de consulta por WhatsApp.
-- Diseño responsive y animaciones de entrada con GSAP.
+- Consulta comercial por WhatsApp.
+- Responsive design y animaciones GSAP.
 
-## Referencias visuales
+## Modelos del comparador
 
-La arquitectura de navegación y narrativa toma como referencia los patrones públicos de:
-- https://www.apple.com/co/
-- https://www.apple.com/co/iphone/
-- https://www.apple.com/co/iphone-18-pro/
+Los datos de comparación están en \`iphoneModels\` dentro de \`src/lib/catalog.ts\`. Incluye 13 modelos:
 
-La marca, textos, estructura y estilos del proyecto son propios. No se reutiliza código, logotipos ni material gráfico propietario de Apple.
+- iPhone 15, 15 Plus, 15 Pro y 15 Pro Max.
+- iPhone 16, 16 Plus, 16 Pro y 16 Pro Max.
+- iPhone 17, 17 Pro y 17 Pro Max.
+- iPhone 18 Pro y 18 Pro Max.
+
+No se agregan iPhone 17 Plus ni iPhone 18 estándar porque no figuran en la gama oficial de Apple consultada a diciembre de 2026. El comparador utiliza el nombre de la variante elegida, no un nombre aproximado por generación.
+
+Los datos técnicos resumen pantalla, frecuencia, chip, cámaras, materiales, capacidades, colores, peso, dimensiones y resistencia. Cada ficha enlaza a la especificación del fabricante.
+
+## Selectores de color
+
+Cada página de modelo tiene su propia paleta oficial de acabados y un selector interactivo. El cambio de color actualiza la previsualización de la imagen.
+
+La previsualización usa filtros sobre una imagen de referencia; no sustituye una imagen oficial de cada acabado ni las fotografías reales de la unidad anunciada.
 
 ## Inventario
 
-El inventario inicial está vacío deliberadamente. No se muestran precios, baterías ni estados ficticios.
+El inventario inicial permanece vacío deliberadamente. No se muestran precios, baterías ni estados ficticios.
 
-La estructura de datos de una unidad se define en \`src/lib/catalog.ts\`. Al agregar unidades reales a \`inventory\`, la página principal las muestra y cada una obtiene una URL individual. La conexión a base de datos y el panel administrativo todavía no están implementados; no se simula que la administración ya es persistente.
+La estructura de datos de una unidad se define en \`CatalogUnit\` dentro de \`src/lib/catalog.ts\`. Las fotografías y videos de cada teléfono deberán corresponder al equipo físico publicado.
 
-Las fotografías que vienen en la configuración son referencias de los modelos y no fotos de unidades específicas. Deben sustituirse por fotografías y videos propios para cada equipo publicado.
+La conexión a base de datos y el panel administrativo aún no están implementados.
+
+## Fuentes de especificaciones
+
+Cada entrada de \`iphoneModels\` incluye su enlace oficial de Apple. Las páginas principales incluyen:
+- https://support.apple.com/es-co/111831
+- https://support.apple.com/es-co/111830
+- https://support.apple.com/es-co/111829
+- https://support.apple.com/es-co/111828
+- https://support.apple.com/es-co/121029
+- https://support.apple.com/es-co/121030
+- https://support.apple.com/es-co/121031
+- https://support.apple.com/es-co/121032
+- https://support.apple.com/es-co/125090
+- https://support.apple.com/es-co/125091
+- https://www.apple.com/co/iphone-18-pro/specs/
 
 ## WhatsApp
 
-Define esta variable en Vercel:
-
-- \`NEXT_PUBLIC_WHATSAPP_NUMBER\`: número en formato internacional, solo dígitos. Para Colombia empieza por \`57\`.
+Configura en Vercel:
+- \`NEXT_PUBLIC_WHATSAPP_NUMBER\`: número de WhatsApp en formato internacional, solo dígitos. Para Colombia comienza por \`57\`.
 
 ## Desarrollo y despliegue
 
@@ -55,4 +78,4 @@ Para compilar:
 npm run build
 \`\`\`
 
-Vercel puede desplegar directamente el repositorio \`CodigoRay/iphone-santa-marta\` desde la rama \`main\`. Cada push genera un nuevo despliegue si el proyecto ya está conectado.
+Vercel puede desplegar el repositorio \`CodigoRay/iphone-santa-marta\` desde la rama \`main\`. Cada push activa un despliegue cuando el proyecto está conectado.
