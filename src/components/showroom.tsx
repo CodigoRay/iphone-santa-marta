@@ -47,6 +47,7 @@ export default function Showroom() {
 
   const generation = generations.find((item) => item.id === selectedGeneration) ?? generations[3];
   const color = generation.colors.find((item) => item.name === selectedColor) ?? generation.colors[0];
+  const phoneImageStyle = { "--phone-image-filter": color?.imageFilter ?? "none" } as CSSProperties & { ["--phone-image-filter"]: string };
   const compareLeft = generations.find((item) => item.id === compareA) ?? generations[0];
   const compareRight = generations.find((item) => item.id === compareB) ?? generations[3];
 
@@ -161,7 +162,7 @@ export default function Showroom() {
       </div>
 
       <section className="intro-hero" id="inicio">
-        <div className="intro-copy" data-reveal>
+        <div className="intro-copy">
           <span className="eyebrow">IPHONE SANTA MARTA · COLOMBIA</span>
           <h1>iPhone.<br /><span>Tu próxima historia.</span></h1>
           <p>Descubre generaciones, explora acabados y encuentra el equipo que va contigo.</p>
@@ -171,9 +172,9 @@ export default function Showroom() {
           </div>
         </div>
 
-        <div className="intro-product-wrap" data-reveal>
+        <div className="intro-product-wrap">
           <div className="intro-product-glow" />
-          <div className="intro-product-image-shell">
+          <div className="intro-product-image-shell" style={phoneImageStyle}>
             <img src={generation.image} alt={generation.imageAlt} className="intro-product-image" />
           </div>
           <div className="intro-product-caption">
@@ -237,7 +238,7 @@ export default function Showroom() {
               Explorar {selectedVariant} <ArrowUpRight size={15} />
             </Link>
           </div>
-          <div className="generation-selected-visual" style={{ "--generation-accent": color?.hex ?? generation.accent } as CSSProperties & { ["--generation-accent"]: string }}>
+          <div className="generation-selected-visual" style={{ "--generation-accent": color?.hex ?? generation.accent, "--phone-image-filter": color?.imageFilter ?? "none" } as CSSProperties & { ["--generation-accent"]: string; ["--phone-image-filter"]: string }}>
             <div className="selected-visual-glow" />
             <img src={generation.image} alt={generation.imageAlt} loading="lazy" />
             <span className="visual-side-label">{generation.imageNote}</span>
@@ -254,7 +255,7 @@ export default function Showroom() {
       </section>
 
       <section className="design-story" id="diseno">
-        <div className="design-story-image" data-parallax>
+        <div className="design-story-image" data-parallax style={phoneImageStyle}>
           <img src={generation.image} alt={generation.imageAlt} loading="lazy" />
         </div>
         <div className="design-story-copy" data-reveal>
@@ -273,7 +274,7 @@ export default function Showroom() {
           <span className="camera-story-note">Las características técnicas se muestran en la página de cada modelo con su fuente oficial.</span>
         </div>
         <div className="camera-story-visual" data-reveal>
-          <div className="camera-detail-image">
+          <div className="camera-detail-image" style={phoneImageStyle}>
             <img src={generation.image} alt={"Detalle visual de " + generation.model} loading="lazy" />
           </div>
           <div className="camera-detail-caption">
@@ -289,7 +290,7 @@ export default function Showroom() {
           <h2>Un color que<br /><em>habla de ti.</em></h2>
           <p>Selecciona un acabado de referencia para explorar la paleta de {generation.model} Pro.</p>
         </div>
-        <div className="color-stage" style={{ "--selected-color": color?.hex ?? generation.accent } as CSSProperties & { ["--selected-color"]: string }} data-reveal>
+        <div className="color-stage" style={{ "--selected-color": color?.hex ?? generation.accent, "--phone-image-filter": color?.imageFilter ?? "none" } as CSSProperties & { ["--selected-color"]: string; ["--phone-image-filter"]: string }} data-reveal>
           <div className="color-stage-halo" />
           <div className="color-stage-product">
             <img src={generation.image} alt={generation.imageAlt} loading="lazy" />
@@ -439,7 +440,7 @@ export default function Showroom() {
           <p>Cuéntanos qué modelo buscas. Te ayudaremos a consultar las unidades disponibles.</p>
           <a href={whatsappUrl} target="_blank" rel="noreferrer" className="pill-button dark">Hablar por WhatsApp <ArrowUpRight size={16} /></a>
         </div>
-        <div className="final-cta-visual">
+        <div className="final-cta-visual" style={phoneImageStyle}>
           <img src={generation.image} alt={generation.imageAlt} loading="lazy" />
         </div>
       </section>
