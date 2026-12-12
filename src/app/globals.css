@@ -661,3 +661,68 @@ img { max-width: 100%; }
   .unit-purchase-column { position: static; }
   .unit-purchase-column h1 { font-size: 38px; }
 }
+
+
+/* Long-form product stories on each model page */
+.model-page-nav { position: sticky; top: 0; z-index: 90; height: 53px; }
+.model-page-section-nav {
+  position: sticky; top: 53px; z-index: 80; height: 45px;
+  display: flex; align-items: center; justify-content: space-between; gap: 25px;
+  padding: 0 clamp(22px,7vw,100px);
+  border-bottom: 1px solid #dedee2;
+  background: rgba(250,250,252,.87);
+  backdrop-filter: blur(16px);
+}
+.model-page-section-nav nav { display: flex; align-items: center; gap: clamp(16px,3vw,38px); height: 100%; overflow: auto; scrollbar-width: none; }
+.model-page-section-nav nav::-webkit-scrollbar { display: none; }
+.model-page-section-nav nav a { color: #68686f; font-size: 9px; white-space: nowrap; }
+.model-page-section-nav nav a:hover { color: #0066cc; }
+.model-page-section-nav > a { display: inline-flex; align-items: center; gap: 5px; color: #0066cc; font-size: 9px; white-space: nowrap; }
+.model-detail-editorial {
+  min-height: 560px; padding: 90px clamp(22px,7.4vw,112px);
+  display: grid; grid-template-columns: .86fr 1.14fr; gap: clamp(45px,8vw,115px); align-items: center;
+  background: #f5f5f7;
+}
+.model-detail-editorial-copy { max-width: 450px; }
+.model-detail-editorial-copy h2, .model-camera-editorial-copy h2 {
+  margin: 17px 0 15px; font: 700 clamp(39px,5vw,61px)/1.04 var(--font-display); letter-spacing: -.07em;
+}
+.model-detail-editorial-copy h2 em { color: #85858c; font-style: normal; }
+.model-detail-editorial-copy p, .model-camera-editorial-copy p { color: #696970; font-size: 12px; line-height: 1.8; }
+.model-detail-editorial-copy .underlined-link { margin-top: 15px; }
+.model-detail-editorial-image {
+  min-height: 450px; overflow: hidden; display: grid; place-items: center; border-radius: 22px;
+  background: radial-gradient(ellipse at 50% 42%, #fff, #e5e6e9 75%);
+}
+.model-detail-editorial-image img { width: 100%; height: 100%; max-height: 510px; object-fit: contain; mix-blend-mode: multiply; }
+.model-camera-editorial {
+  padding: 100px clamp(22px,7.4vw,112px); display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(45px,8vw,115px); align-items: center;
+  color: #f5f5f7; background: #101114;
+}
+.model-camera-editorial-image { height: 460px; overflow: hidden; display: grid; place-items: center; border-radius: 22px; background: radial-gradient(ellipse at 50% 35%, #454850, #15171b 74%); }
+.model-camera-editorial-image img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: screen; filter: contrast(1.1) saturate(.85); }
+.model-camera-editorial-copy { max-width: 440px; }
+.model-camera-editorial-copy .section-eyebrow { color: #9ba1ac; }
+.model-camera-editorial-copy h2 { color: #f3f4f6; }
+.model-camera-editorial-copy p { color: #a4a8b0; }
+.model-camera-editorial-copy .model-page-source { margin: 22px 0 0; color: #a7ceff; }
+.model-page-buy {
+  padding: 90px 22px 100px; display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: #101114; color: #f5f5f7;
+}
+.model-page-buy .section-eyebrow { color: #9ba1ac; }
+.model-page-buy h2 { margin: 16px 0 10px; font: 700 clamp(34px,5vw,52px)/1.05 var(--font-display); letter-spacing: -.06em; }
+.model-page-buy p { max-width: 475px; margin: 0 auto 23px; color: #a6aab3; font-size: 12px; line-height: 1.7; }
+.model-page-buy .pill-button { margin: 0 auto; }
+@media (max-width: 700px) {
+  .model-page-nav { height: 49px; }
+  .model-page-section-nav { top: 49px; height: 42px; padding: 0 16px; gap: 12px; }
+  .model-page-section-nav nav { gap: 16px; }
+  .model-page-section-nav nav a { font-size: 8px; }
+  .model-detail-editorial { grid-template-columns: 1fr; padding: 65px 17px; gap: 28px; }
+  .model-detail-editorial-image { min-height: 300px; border-radius: 16px; }
+  .model-detail-editorial-copy h2, .model-camera-editorial-copy h2 { font-size: 42px; }
+  .model-camera-editorial { grid-template-columns: 1fr; padding: 72px 17px; gap: 28px; }
+  .model-camera-editorial-image { height: 300px; border-radius: 16px; }
+  .model-page-buy { padding: 75px 20px 80px; }
+}
