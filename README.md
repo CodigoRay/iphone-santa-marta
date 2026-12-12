@@ -1,18 +1,18 @@
 # iPhone Santa Marta
 
-Showroom inmersivo para descubrir la colección de iPhone Pro y Pro Max. Desarrollado con Next.js, React Three Fiber, Three.js, GSAP y Lenis.
+Showroom de iPhone con estética oscura y metálica, fotografías de producto de referencia, exploración por generaciones y categorías de estado.
 
-## Estado del proyecto
+## Primera fase de interfaz
 
-Primera fase de interfaz:
-- Portada cinematográfica con escenario metálico.
-- Modelos 3D procedurales e interactivos.
-- Selector de generaciones y versiones Pro / Pro Max.
-- Vista ampliada con rotación y zoom.
-- Secciones de condiciones y contacto.
-- Diseño adaptable a móviles.
+- Portada cinematográfica y navegación adaptable.
+- Fotografías de referencia de los iPhone 15 Pro, 16 Pro, 17 Pro y 18 Pro.
+- Selector Pro / Pro Max y cambio de generación.
+- Vista ampliada de la fotografía del modelo.
+- Tarjetas de condición interactivas: nuevos, usados como nuevos, reacondicionados y exhibición.
+- Ventanas informativas por condición y consulta de disponibilidad mediante WhatsApp.
+- Transiciones de entrada y desplazamiento suave.
 
-El catálogo y las fichas de unidades reales todavía están en preparación. Los modelos 3D son ilustrativos; sustituirlos por modelos de producto exactos y fotografías/vídeos de cada unidad forma parte de la siguiente fase.
+Las fotografías actuales representan el diseño del modelo, no una unidad específica en venta. Las fotos y videos propios de cada unidad se integrarán en su ficha cuando se implemente el inventario. Antes de usar imágenes de terceros comercialmente, conviene sustituirlas por fotografías propias o recursos con permiso de uso.
 
 ## Despliegue recomendado: Vercel
 
@@ -33,7 +33,7 @@ Vercel asignará un dominio inicial con el nombre del proyecto, sujeto a disponi
 
 ## Desarrollo local opcional
 
-Se puede trabajar completamente desde GitHub + Vercel. Para ejecutar localmente:
+Se puede trabajar con GitHub + Vercel sin ejecutar el sitio localmente. Para ejecutar localmente:
 
 \`\`\`bash
 npm install
