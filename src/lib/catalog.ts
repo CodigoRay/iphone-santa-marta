@@ -111,7 +111,7 @@ export type CatalogUnit = {
   variant: string;
   storage: string;
   color: string;
-  condition: "Nuevo" | "Usado como nuevo" | "Reacondicionado" | "De exhibición";
+  condition: "Nuevos" | "Usados como nuevos" | "Reacondicionados" | "De exhibición";
   battery?: number;
   priceCop?: number;
   status: "Disponible" | "Reservado" | "Vendido";
@@ -163,7 +163,8 @@ export function getGeneration(id: string) {
 }
 
 export function getModelSlug(generationId: string, variant: string) {
-  return "iphone-" + generationId + "-" + variant.toLowerCase().replace(/\s+/g, "-");
+  const suffix = variant.toLowerCase().replace("iphone " + generationId, "").trim().replace(/\s+/g, "-") || "normal";
+  return "iphone-" + generationId + "-" + suffix;
 }
 
 export function getModelBySlug(slug: string) {
