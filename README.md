@@ -7,7 +7,8 @@ Showroom de iPhone con estética oscura y metálica, visor 3D transparente e int
 - Portada cinematográfica y navegación adaptable.
 - Visor 3D de Sketchfab con fondo transparente, giro automático pausado y rotación manual con mouse o dedo.
 - Modelos 3D separados para Pro y Pro Max en las generaciones 15, 16, 17 y 18.
-- Créditos visibles de cada creador y enlace a la licencia Creative Commons Attribution.
+- Créditos de modelos 3D agrupados en un apartado discreto del pie de página.
+- Parámetros del visor ajustados para ocultar barras de información y controles, y solicitar la eliminación de la marca de agua.
 - Vista ampliada 3D.
 - Tarjetas interactivas de condición: nuevos, usados como nuevos, reacondicionados y exhibición.
 - Transiciones de entrada y desplazamiento suave.
