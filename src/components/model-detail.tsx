@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Check, ChevronRight, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ChevronRight, MessageCircle, ShieldCheck } from "lucide-react";
 import type { IPhoneGeneration } from "@/lib/catalog";
 import { getWhatsAppUrl } from "@/lib/catalog";
 
