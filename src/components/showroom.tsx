@@ -34,7 +34,7 @@ export default function Showroom() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const lenis = new Lenis({ duration: 1.12, smoothWheel: true, syncTouch: false });
-    lenis.on("scroll", ScrollTrigger.update);
+    lenis.on("scroll", () => ScrollTrigger.update());
 
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
@@ -143,7 +143,7 @@ export default function Showroom() {
                 onClick={() => setSelected(item.id)}
                 aria-pressed={selected === item.id}
               >
-                <span className="generation-mini-phone" style={{ "--phone-accent": item.accent } as CSSProperties}><i /><b /><b /><b /></span>
+                <span className="generation-mini-phone" style={{ "--phone-accent": item.accent } as CSSProperties & { ["--phone-accent"]: string }}><i /><b /><b /><b /></span>
                 <span className="generation-card-copy"><small>iPhone</small><strong>{item.id} Pro</strong></span>
                 <span className="generation-arrow"><ArrowUpRight size={15} /></span>
               </button>
@@ -168,7 +168,7 @@ export default function Showroom() {
             <div className="showcase-orbit" />
             <div className="showcase-glow" />
             <div className="showcase-phone">
-              <IPhoneModel color={generation.accent} isMax={family === "Pro Max"} expanded onExplore={() => setIsExpanded(true)} />
+              <IPhoneModel color={generation.accent} isMax={family === "Pro Max"} onExplore={() => setIsExpanded(true)} />
             </div>
             <span className="showcase-coordinate">11°14' N / 74°12' W</span>
             <span className="showcase-number">0{Number(selected) - 14}</span>
