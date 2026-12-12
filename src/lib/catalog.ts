@@ -10,6 +10,10 @@ export type Generation = {
   image: string;
   imageAlt: string;
   imageCredit: string;
+  sketchfabId: string;
+  modelCreator: string;
+  modelUrl: string;
+  modelNotice: string;
 };
 
 export const generations: Generation[] = [
@@ -24,7 +28,11 @@ export const generations: Generation[] = [
     note: "Una generación Pro que sigue destacando por su diseño y rendimiento.",
     image: "https://www.3brothersmobiles.com.au/cdn/shop/files/639204-Product-0-I-638301466205516450_2048x2048.jpg?v=1696905523",
     imageAlt: "iPhone 15 Pro en titanio natural, vista frontal y posterior",
-    imageCredit: "Imagen de referencia de distribuidor"
+    imageCredit: "Imagen de referencia de distribuidor",
+    sketchfabId: "9e045e469d514fea9dda2ccd161f5fa3",
+    modelCreator: "Sketcher",
+    modelUrl: "https://sketchfab.com/3d-models/iphone-15-pro-9e045e469d514fea9dda2ccd161f5fa3",
+    modelNotice: "Modelo 3D de la generación 15 Pro, recreación independiente."
   },
   {
     id: "16",
@@ -37,7 +45,11 @@ export const generations: Generation[] = [
     note: "Una experiencia Pro pensada para crear, capturar y explorar.",
     image: "https://media.hifi.lu/sys-master/products/9433283690526/2160x2160.51006664_01.webp",
     imageAlt: "iPhone 16 Pro en titanio del desierto, vista frontal y posterior",
-    imageCredit: "Imagen de referencia de distribuidor"
+    imageCredit: "Imagen de referencia de distribuidor",
+    sketchfabId: "96be8c7e49fa4f949855db3e7f2e64e0",
+    modelCreator: "tranminhluan",
+    modelUrl: "https://sketchfab.com/3d-models/iphone-16-pro-96be8c7e49fa4f949855db3e7f2e64e0",
+    modelNotice: "Modelo 3D de la generación 16 Pro, recreación independiente."
   },
   {
     id: "17",
@@ -50,7 +62,11 @@ export const generations: Generation[] = [
     note: "Una nueva expresión de la familia Pro.",
     image: "https://www.pbtech.co.nz/imgprod/M/P/MPHAPP817212.jpg?h=3366490703",
     imageAlt: "iPhone 17 Pro en azul oscuro, vista frontal y posterior",
-    imageCredit: "Imagen de referencia de distribuidor"
+    imageCredit: "Imagen de referencia de distribuidor",
+    sketchfabId: "4541aa8a28324b33a2baaf81d263aaec",
+    modelCreator: "Ranguel",
+    modelUrl: "https://sketchfab.com/3d-models/iphone-17-pro-4541aa8a28324b33a2baaf81d263aaec",
+    modelNotice: "Modelo 3D de la generación 17 Pro, recreación independiente."
   },
   {
     id: "18",
@@ -60,10 +76,14 @@ export const generations: Generation[] = [
     accentRgb: "120,51,68",
     finish: "Borgoña",
     tagline: "La nueva expresión Pro.",
-    note: "Un diseño Pro unibody con acabados negro, plata, glaciar y borgoña.",
+    note: "Una generación Pro con acabados de referencia en tonos oscuros y metálicos.",
     image: "https://creativehub.teliacompany.com/transform/22bdc863-72ed-46e8-84b6-ef5e16a06e11/iPhone_18_Pro_Burgundy_PDP_Image_Position_1__fi-FI?io=transform%3Afill%2Cwidth%3A900&quality=95",
-    imageAlt: "iPhone 18 Pro en borgoña, vista frontal y posterior",
-    imageCredit: "Imagen de referencia de producto"
+    imageAlt: "iPhone 18 Pro conceptual en borgoña, vista frontal y posterior",
+    imageCredit: "Imagen de referencia conceptual",
+    sketchfabId: "277f42d6bdd14cf08b47079311575ecb",
+    modelCreator: "Ranguel",
+    modelUrl: "https://sketchfab.com/3d-models/iphone-18-277f42d6bdd14cf08b47079311575ecb",
+    modelNotice: "Modelo conceptual no oficial de iPhone 18; no representa una unidad comercial verificada."
   }
 ];
 
