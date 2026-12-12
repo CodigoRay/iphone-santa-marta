@@ -25,14 +25,6 @@ export const generations: Generation[] = [
     image: "https://www.3brothersmobiles.com.au/cdn/shop/files/639204-Product-0-I-638301466205516450_2048x2048.jpg?v=1696905523",
     imageAlt: "iPhone 15 Pro en titanio natural, vista frontal y posterior",
     imageCredit: "Imagen de referencia de distribuidor",
-    sketchfabId: "9e045e469d514fea9dda2ccd161f5fa3",
-    modelCreator: "Sketcher",
-    modelUrl: "https://sketchfab.com/3d-models/iphone-15-pro-9e045e469d514fea9dda2ccd161f5fa3",
-    modelNotice: "Modelo 3D no oficial de la generación 15 Pro.",
-    sketchfabProMaxId: "5b7b35513a154ac69619dc2b2fe15686",
-    modelMaxCreator: "MajdyModels",
-    modelMaxUrl: "https://sketchfab.com/3d-models/iphone-15-pro-max-5b7b35513a154ac69619dc2b2fe15686",
-    modelMaxNotice: "Modelo 3D no oficial de la generación 15 Pro Max."
   },
   {
     id: "16",
@@ -46,14 +38,6 @@ export const generations: Generation[] = [
     image: "https://media.hifi.lu/sys-master/products/9433283690526/2160x2160.51006664_01.webp",
     imageAlt: "iPhone 16 Pro en titanio del desierto, vista frontal y posterior",
     imageCredit: "Imagen de referencia de distribuidor",
-    sketchfabId: "96be8c7e49fa4f949855db3e7f2e64e0",
-    modelCreator: "tranminhluan",
-    modelUrl: "https://sketchfab.com/3d-models/iphone-16-pro-96be8c7e49fa4f949855db3e7f2e64e0",
-    modelNotice: "Modelo 3D no oficial de la generación 16 Pro.",
-    sketchfabProMaxId: "41a071ae12794b668502f58d1e0fd1a3",
-    modelMaxCreator: "MajdyModels",
-    modelMaxUrl: "https://sketchfab.com/3d-models/iphone-16-pro-max-41a071ae12794b668502f58d1e0fd1a3",
-    modelMaxNotice: "Modelo 3D no oficial de la generación 16 Pro Max."
   },
   {
     id: "17",
@@ -67,14 +51,6 @@ export const generations: Generation[] = [
     image: "https://www.pbtech.co.nz/imgprod/M/P/MPHAPP817212.jpg?h=3366490703",
     imageAlt: "iPhone 17 Pro en azul oscuro, vista frontal y posterior",
     imageCredit: "Imagen de referencia de distribuidor",
-    sketchfabId: "4541aa8a28324b33a2baaf81d263aaec",
-    modelCreator: "Ranguel",
-    modelUrl: "https://sketchfab.com/3d-models/iphone-17-pro-4541aa8a28324b33a2baaf81d263aaec",
-    modelNotice: "Modelo 3D no oficial de la generación 17 Pro.",
-    sketchfabProMaxId: "66809964eff043a39d553c3795995008",
-    modelMaxCreator: "Ranguel",
-    modelMaxUrl: "https://sketchfab.com/3d-models/phone-17-pro-max-66809964eff043a39d553c3795995008",
-    modelMaxNotice: "Modelo 3D conceptual y no oficial de la generación 17 Pro Max."
   },
   {
     id: "18",
@@ -88,14 +64,6 @@ export const generations: Generation[] = [
     image: "https://creativehub.teliacompany.com/transform/22bdc863-72ed-46e8-84b6-ef5e16a06e11/iPhone_18_Pro_Burgundy_PDP_Image_Position_1__fi-FI?io=transform%3Afill%2Cwidth%3A900&quality=95",
     imageAlt: "iPhone 18 Pro conceptual en borgoña, vista frontal y posterior",
     imageCredit: "Imagen de referencia conceptual",
-    sketchfabId: "277f42d6bdd14cf08b47079311575ecb",
-    modelCreator: "Ranguel",
-    modelUrl: "https://sketchfab.com/3d-models/iphone-18-277f42d6bdd14cf08b47079311575ecb",
-    modelNotice: "Modelo conceptual y no oficial de iPhone 18 Pro.",
-    sketchfabProMaxId: "00c7189b1cb84cc79dc4d919400f3f03",
-    modelMaxCreator: "Ranguel",
-    modelMaxUrl: "https://sketchfab.com/3d-models/iphone-18-pro-max-00c7189b1cb84cc79dc4d919400f3f03",
-    modelMaxNotice: "Modelo conceptual y no oficial de iPhone 18 Pro Max."
   }
 ];
 
