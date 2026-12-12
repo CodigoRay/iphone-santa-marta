@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -16,7 +17,10 @@ import {
   X
 } from "lucide-react";
 import { conditions, generations, getWhatsAppUrl } from "@/lib/catalog";
-import IPhoneModel from "@/components/iphone-model";
+const IPhoneModel = dynamic(() => import("@/components/iphone-model"), {
+  ssr: false,
+  loading: () => <div className="model-fallback">Preparando experiencia 3D…</div>
+});
 
 type Family = "Pro" | "Pro Max";
 
