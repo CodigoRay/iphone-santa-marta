@@ -25,7 +25,7 @@ function SketchfabViewer({ modelId, title, className, loading = "lazy" }: {
   className: string;
   loading?: "eager" | "lazy";
 }) {
-  const src = "https://sketchfab.com/models/" + modelId + "/embed?autostart=1&autospin=0.18&transparent=1&preload=1&ui_infos=0&ui_controls=0&ui_stop=0&ui_hint=2&ui_watermark=1&ui_watermark_link=1&ui_color=2997ff";
+  const src = "https://sketchfab.com/models/" + modelId + "/embed?autostart=1&autospin=0.18&transparent=1&preload=1&ui_infos=0&ui_controls=0&ui_stop=0&ui_hint=0&ui_watermark=0&ui_watermark_link=0&ui_help=0&ui_settings=0&ui_inspector=0&ui_vr=0&ui_fullscreen=0&ui_annotations=0&ui_theme=dark&ui_color=2997ff";
 
   return (
     <iframe
@@ -152,9 +152,6 @@ export default function Showroom() {
               <Move3D size={14} /> AMPLIAR EXPERIENCIA 3D <ArrowUpRight size={13} />
             </button>
           </div>
-          <a className="model-credit" href={activeModelUrl} target="_blank" rel="noreferrer">
-            Modelo 3D: {activeModelCreator} · Sketchfab · CC Attribution
-          </a>
           <div className="stage-side-mark"><span className="side-mark-active" /><i /><i /><i /></div>
         </div>
 
@@ -266,6 +263,20 @@ export default function Showroom() {
         <a className="brand footer-brand" href="#inicio"><span className="brand-mark">i</span><span className="brand-word">IPHONE <i>SANTA MARTA</i></span></a>
         <span>TECNOLOGÍA PARA DESCUBRIR.</span>
         <span>IPHONE SANTA MARTA · SANTA MARTA, COLOMBIA</span>
+        <details className="model-credits">
+          <summary>CRÉDITOS 3D</summary>
+          <div className="model-credits-panel">
+            <p>Modelos 3D de terceros publicados en Sketchfab bajo Creative Commons Attribution. Los modelos son recreaciones independientes, no archivos oficiales de Apple.</p>
+            {generations.map((item) => (
+              <div className="model-credit-row" key={item.id}>
+                <span>{item.model}</span>
+                <a href={item.modelUrl} target="_blank" rel="noreferrer">{item.modelCreator} · Pro</a>
+                <a href={item.modelMaxUrl} target="_blank" rel="noreferrer">{item.modelMaxCreator} · Pro Max</a>
+              </div>
+            ))}
+            <a className="model-license-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">Consultar licencia Creative Commons Attribution 4.0</a>
+          </div>
+        </details>
       </footer>
 
       {isExpanded && (
