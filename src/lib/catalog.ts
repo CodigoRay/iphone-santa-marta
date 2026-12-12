@@ -1,97 +1,178 @@
-export type Generation = {
-  id: string;
-  model: string;
-  year: string;
-  accent: string;
-  accentRgb: string;
-  finish: string;
-  tagline: string;
-  note: string;
-  image: string;
-  imageAlt: string;
-  imageCredit: string;
+export type PhoneColor = {
+  name: string;
+  hex: string;
 };
 
-export const generations: Generation[] = [
+export type IPhoneGeneration = {
+  id: string;
+  year: string;
+  model: string;
+  headline: string;
+  intro: string;
+  image: string;
+  imageAlt: string;
+  imageNote: string;
+  accent: string;
+  colors: PhoneColor[];
+  variants: string[];
+  storage: string[];
+  detailImage?: string;
+  detailAlt?: string;
+  sourceUrl: string;
+};
+
+export const generations: IPhoneGeneration[] = [
   {
     id: "15",
-    model: "iPhone 15 Pro",
     year: "2023",
-    accent: "#b9b7ae",
-    accentRgb: "185,183,174",
-    finish: "Titanio natural",
-    tagline: "Ligero. Potente. Atemporal.",
-    note: "Una generación Pro que sigue destacando por su diseño y rendimiento.",
+    model: "iPhone 15",
+    headline: "Un clásico que sigue vigente.",
+    intro: "Una generación para descubrir con calma. Elige tamaño, acabado y condición según la unidad que encuentres.",
     image: "https://www.3brothersmobiles.com.au/cdn/shop/files/639204-Product-0-I-638301466205516450_2048x2048.jpg?v=1696905523",
-    imageAlt: "iPhone 15 Pro en titanio natural, vista frontal y posterior",
-    imageCredit: "Imagen de referencia de distribuidor",
+    imageAlt: "Fotografía de referencia de iPhone 15 Pro en titanio natural, vista frontal y posterior.",
+    imageNote: "Imagen de referencia del modelo Pro. La unidad publicada tendrá fotografías propias.",
+    accent: "#b9b7ae",
+    colors: [
+      { name: "Titanio negro", hex: "#383838" },
+      { name: "Titanio blanco", hex: "#dcdad5" },
+      { name: "Titanio azul", hex: "#4b5c79" },
+      { name: "Titanio natural", hex: "#b9b7ae" }
+    ],
+    variants: ["iPhone 15", "iPhone 15 Plus", "iPhone 15 Pro", "iPhone 15 Pro Max"],
+    storage: ["128 GB", "256 GB", "512 GB", "1 TB"],
+    sourceUrl: "https://support.apple.com/es-la/111829"
   },
   {
     id: "16",
-    model: "iPhone 16 Pro",
     year: "2024",
-    accent: "#c8a77d",
-    accentRgb: "200,167,125",
-    finish: "Titanio del desierto",
-    tagline: "Control en cada detalle.",
-    note: "Una experiencia Pro pensada para crear, capturar y explorar.",
+    model: "iPhone 16",
+    headline: "Diseño para cada estilo.",
+    intro: "Explora la familia iPhone 16 y encuentra el formato que mejor se adapta a lo que buscas.",
     image: "https://media.hifi.lu/sys-master/products/9433283690526/2160x2160.51006664_01.webp",
-    imageAlt: "iPhone 16 Pro en titanio del desierto, vista frontal y posterior",
-    imageCredit: "Imagen de referencia de distribuidor",
+    imageAlt: "Fotografía de referencia de iPhone 16 Pro en titanio del desierto, vista frontal y posterior.",
+    imageNote: "Imagen de referencia del modelo Pro. La unidad publicada tendrá fotografías propias.",
+    accent: "#c8a77d",
+    colors: [
+      { name: "Titanio negro", hex: "#363636" },
+      { name: "Titanio blanco", hex: "#e4e2de" },
+      { name: "Titanio natural", hex: "#bbb5a9" },
+      { name: "Titanio del desierto", hex: "#c8a77d" }
+    ],
+    variants: ["iPhone 16", "iPhone 16 Plus", "iPhone 16 Pro", "iPhone 16 Pro Max"],
+    storage: ["128 GB", "256 GB", "512 GB", "1 TB"],
+    sourceUrl: "https://support.apple.com/es-co/121031"
   },
   {
     id: "17",
-    model: "iPhone 17 Pro",
     year: "2025",
-    accent: "#1e3358",
-    accentRgb: "30,51,88",
-    finish: "Azul oscuro",
-    tagline: "Potencia que se siente.",
-    note: "Una nueva expresión de la familia Pro.",
+    model: "iPhone 17",
+    headline: "Una nueva forma de ir más allá.",
+    intro: "Descubre los modelos de la familia 17. Consulta las versiones y los acabados disponibles en inventario.",
     image: "https://www.pbtech.co.nz/imgprod/M/P/MPHAPP817212.jpg?h=3366490703",
-    imageAlt: "iPhone 17 Pro en azul oscuro, vista frontal y posterior",
-    imageCredit: "Imagen de referencia de distribuidor",
+    imageAlt: "Fotografía de referencia de iPhone 17 Pro, vista frontal y posterior.",
+    imageNote: "Imagen de referencia del modelo Pro. La unidad publicada tendrá fotografías propias.",
+    accent: "#1e3358",
+    colors: [
+      { name: "Plata", hex: "#d5d7d9" },
+      { name: "Naranja cósmico", hex: "#cf7444" },
+      { name: "Azul profundo", hex: "#243a5c" }
+    ],
+    variants: ["iPhone 17", "iPhone 17 Pro", "iPhone 17 Pro Max"],
+    storage: ["256 GB", "512 GB", "1 TB"],
+    sourceUrl: "https://support.apple.com/es-la/125090"
   },
   {
     id: "18",
-    model: "iPhone 18 Pro",
     year: "2026",
-    accent: "#783344",
-    accentRgb: "120,51,68",
-    finish: "Borgoña",
-    tagline: "La nueva expresión Pro.",
-    note: "Una generación Pro con acabados de referencia en tonos oscuros y metálicos.",
+    model: "iPhone 18",
+    headline: "El futuro de la familia Pro.",
+    intro: "Conoce la generación Pro más reciente y consulta qué versiones y acabados tenemos disponibles.",
     image: "https://creativehub.teliacompany.com/transform/22bdc863-72ed-46e8-84b6-ef5e16a06e11/iPhone_18_Pro_Burgundy_PDP_Image_Position_1__fi-FI?io=transform%3Afill%2Cwidth%3A900&quality=95",
-    imageAlt: "iPhone 18 Pro conceptual en borgoña, vista frontal y posterior",
-    imageCredit: "Imagen de referencia conceptual",
+    imageAlt: "Imagen conceptual de referencia de iPhone 18 Pro en color borgoña.",
+    imageNote: "Imagen conceptual de referencia; confirma el acabado de cada unidad antes de comprar.",
+    accent: "#783344",
+    colors: [
+      { name: "Negro", hex: "#202124" },
+      { name: "Plata", hex: "#d9dadd" },
+      { name: "Glaciar", hex: "#b9cfe0" },
+      { name: "Borgoña", hex: "#783344" }
+    ],
+    variants: ["iPhone 18 Pro", "iPhone 18 Pro Max"],
+    storage: ["256 GB", "512 GB", "1 TB", "2 TB"],
+    sourceUrl: "https://support.apple.com/es-la/148590"
   }
 ];
+
+export type CatalogUnit = {
+  id: string;
+  slug: string;
+  model: string;
+  generation: string;
+  variant: string;
+  storage: string;
+  color: string;
+  condition: "Nuevo" | "Usado como nuevo" | "Reacondicionado" | "De exhibición";
+  battery?: number;
+  priceCop?: number;
+  status: "Disponible" | "Reservado" | "Vendido";
+  photos: string[];
+  videos: string[];
+  notes?: string;
+  accessories?: string[];
+};
+
+// El inventario se mantiene vacío hasta cargar unidades reales.
+// No se muestran precios ni disponibilidad ficticios.
+export const inventory: CatalogUnit[] = [];
 
 export const conditions = [
   {
     title: "Nuevos",
+    slug: "nuevo",
     description: "Equipos nuevos y sellados.",
-    detail: "Equipos sin uso, con empaque y accesorios según la unidad publicada."
+    detail: "Consulta unidades sin uso. Cada publicación especificará qué incluye la caja y las condiciones de entrega."
   },
   {
     title: "Usados como nuevos",
+    slug: "usado-como-nuevo",
     description: "Equipos usados en excelente estado.",
-    detail: "Unidades usadas y cuidadas. Cada ficha indicará batería, detalles estéticos y accesorios."
+    detail: "Consulta fotografías reales, batería, detalles estéticos y accesorios de cada unidad."
   },
   {
     title: "Reacondicionados",
+    slug: "reacondicionado",
     description: "Equipos revisados, con condición detallada.",
-    detail: "Unidades revisadas. La ficha explicará qué se comprobó y qué componentes fueron intervenidos."
+    detail: "Cada ficha debe indicar las revisiones realizadas y cualquier componente intervenido."
   },
   {
     title: "De exhibición",
+    slug: "exhibicion",
     description: "Unidades de exposición con información transparente.",
-    detail: "Equipos que estuvieron en exhibición. Se publicará su estado físico, batería y contenido incluido."
+    detail: "Consulta el estado físico, batería, accesorios y observaciones de cada equipo."
   }
-];
+] as const;
 
 export function getWhatsAppUrl(message: string) {
   const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
   const base = number ? "https://wa.me/" + number : "https://wa.me/";
   return base + "?text=" + encodeURIComponent(message);
+}
+
+export function getGeneration(id: string) {
+  return generations.find((generation) => generation.id === id);
+}
+
+export function getModelSlug(generationId: string, variant: string) {
+  return "iphone-" + generationId + "-" + variant.toLowerCase().replace(/\s+/g, "-");
+}
+
+export function getModelBySlug(slug: string) {
+  for (const generation of generations) {
+    for (const variant of generation.variants) {
+      if (getModelSlug(generation.id, variant) === slug) {
+        return { generation, variant, slug };
+      }
+    }
+  }
+  return null;
 }
