@@ -43,12 +43,12 @@ export const generations: Generation[] = [
   {
     id: "18",
     model: "iPhone 18 Pro",
-    year: "Por confirmar",
-    accent: "#8d929a",
-    accentRgb: "141,146,154",
-    finish: "Acabado por confirmar",
-    tagline: "La próxima generación.",
-    note: "Sección preparada. Confirma lanzamiento, especificaciones y disponibilidad antes de publicar."
+    year: "2026",
+    accent: "#783344",
+    accentRgb: "120,51,68",
+    finish: "Borgoña",
+    tagline: "La nueva expresión Pro.",
+    note: "Una generación Pro con acabados en negro, plata, glaciar y borgoña."
   }
 ];
 
