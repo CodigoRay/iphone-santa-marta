@@ -1,50 +1,58 @@
 # iPhone Santa Marta
 
-Showroom inmersivo de iPhone con escena 3D propia, estética oscura y metálica y navegación por generaciones.
+Sitio editorial y catálogo de iPhone para iPhone Santa Marta, Santa Marta, Colombia.
 
-## Visor 3D propio
+## Experiencia
 
-La web ya no depende de Sketchfab ni carga modelos dentro de iframes externos. El dispositivo se construye en código con Three.js y React Three Fiber y se renderiza en un Canvas WebGL transparente integrado en el diseño.
+- Navegación principal y subnavegación de modelos.
+- Presentación editorial con escenas de producto.
+- Selector entre generaciones 15, 16, 17 y 18.
+- Navegación a páginas individuales por variante.
+- Apartados de diseño, cámaras y acabados.
+- Selector de colores de referencia (no cambia las fotografías del equipo).
+- Categorías: nuevos, usados como nuevos, reacondicionados y de exhibición.
+- Inventario con filtros por condición.
+- Página compartible por unidad: \`/iphone/unidad/[slug]\`.
+- Comparador visual de generaciones.
+- Enlaces de consulta por WhatsApp.
+- Diseño responsive y animaciones de entrada con GSAP.
 
-Características del modelo original:
-- Chasis metálico redondeado con panel trasero de vidrio.
-- Módulo de cámaras con lentes, anillos y flash.
-- Pantalla frontal con Dynamic Island y gráfica abstracta.
-- Botones laterales, bandas de antena y puerto inferior.
-- Iluminación, reflejos, sombras de contacto y flotación suave.
-- Giro automático y rotación manual con mouse o tacto.
-- Vista ampliada con zoom.
-- Escenas locales: no hay marca de agua, iframe ni dependencia de un visor de terceros.
+## Referencias visuales
 
-La geometría es una representación original de referencia, no un archivo CAD oficial de Apple ni una réplica dimensional certificada. Las características y el aspecto exactos de cada unidad real se publicarán en su ficha con fotos y videos propios.
+La arquitectura de navegación y narrativa toma como referencia los patrones públicos de:
+- https://www.apple.com/co/
+- https://www.apple.com/co/iphone/
+- https://www.apple.com/co/iphone-18-pro/
 
-## Tecnologías
+La marca, textos, estructura y estilos del proyecto son propios. No se reutiliza código, logotipos ni material gráfico propietario de Apple.
 
-- Next.js 16
-- React 19
-- Three.js
-- React Three Fiber 9
-- Drei 10
-- GSAP y Lenis
+## Inventario
 
-## Despliegue en Vercel
+El inventario inicial está vacío deliberadamente. No se muestran precios, baterías ni estados ficticios.
 
-1. Importa \`CodigoRay/iphone-santa-marta\` en https://vercel.com/new.
-2. Framework: Next.js.
-3. Root Directory: \`./\`.
-4. Node.js: 22.x.
-5. Variable opcional:
-   - \`NEXT_PUBLIC_WHATSAPP_NUMBER\`: número internacional de WhatsApp, solo dígitos.
-6. Ejecuta Deploy.
+La estructura de datos de una unidad se define en \`src/lib/catalog.ts\`. Al agregar unidades reales a \`inventory\`, la página principal las muestra y cada una obtiene una URL individual. La conexión a base de datos y el panel administrativo todavía no están implementados; no se simula que la administración ya es persistente.
 
-Cada push a \`main\` generará un nuevo despliegue cuando el repo esté conectado a Vercel.
+Las fotografías que vienen en la configuración son referencias de los modelos y no fotos de unidades específicas. Deben sustituirse por fotografías y videos propios para cada equipo publicado.
 
-## Desarrollo local opcional
+## WhatsApp
+
+Define esta variable en Vercel:
+
+- \`NEXT_PUBLIC_WHATSAPP_NUMBER\`: número en formato internacional, solo dígitos. Para Colombia empieza por \`57\`.
+
+## Desarrollo y despliegue
+
+Requisitos: Node.js 22.x.
 
 \`\`\`bash
 npm install
-cp .env.example .env.local
 npm run dev
 \`\`\`
 
-Abre http://localhost:3000.
+Para compilar:
+
+\`\`\`bash
+npm run build
+\`\`\`
+
+Vercel puede desplegar directamente el repositorio \`CodigoRay/iphone-santa-marta\` desde la rama \`main\`. Cada push genera un nuevo despliegue si el proyecto ya está conectado.
