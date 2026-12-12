@@ -1,294 +1,472 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
-import Lenis from "lenis";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  Camera,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  CircleHelp,
   Menu,
   MessageCircle,
-  Move3D,
-  RotateCw,
+  MoveUpRight,
+  PackageCheck,
+  Search,
+  ShieldCheck,
   Sparkles,
   X
 } from "lucide-react";
-import { conditions, generations, getWhatsAppUrl } from "@/lib/catalog";
-const IPhoneModel = dynamic(() => import("@/components/iphone-model"), {
-  ssr: false,
-  loading: () => <div className="model-fallback">Preparando experiencia 3D…</div>
-});
+import {
+  conditions,
+  generations,
+  getModelSlug,
+  getWhatsAppUrl,
+  inventory
+} from "@/lib/catalog";
 
-type Family = "Pro" | "Pro Max";
+const WHATSAPP_BASE_MESSAGE = "Hola, estoy visitando iPhone Santa Marta y quiero conocer los modelos disponibles.";
 
+function formatPrice(value?: number) {
+  if (typeof value !== "number") return "Consultar";
+  return new Intl.NumberFormat("es-CO", {
+    style: "currency",
+    currency: "COP",
+    maximumFractionDigits: 0
+  }).format(value);
+}
 
 export default function Showroom() {
-  const [selected, setSelected] = useState("17");
-  const [family, setFamily] = useState<Family>("Pro");
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [selectedCondition, setSelectedCondition] = useState<string | null>(null);
-  const [mobileMenu, setMobileMenu] = useState(false);
-  const heroRef = useRef<HTMLElement>(null);
+  const [selectedGeneration, setSelectedGeneration] = useState("18");
+  const [selectedVariant, setSelectedVariant] = useState("iPhone 18 Pro");
+  const [selectedColor, setSelectedColor] = useState("Borgoña");
+  const [selectedCondition, setSelectedCondition] = useState("Todas");
+  const [compareA, setCompareA] = useState("15");
+  const [compareB, setCompareB] = useState("18");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const generation = generations.find((item) => item.id === selected) ?? generations[2];
-  const displayModel = generation.model.replace("Pro", family === "Pro Max" ? "Pro Max" : "Pro");
-  const activeCondition = conditions.find((item) => item.title === selectedCondition);
-  const contactHref = getWhatsAppUrl("Hola, estoy explorando iPhone Santa Marta y quiero conocer las unidades disponibles de " + displayModel + ".");
-  const conditionHref = getWhatsAppUrl("Hola, quiero consultar iPhones en condición: " + (selectedCondition ?? "") + ". ¿Qué unidades tienen disponibles?");
+  const generation = generations.find((item) => item.id === selectedGeneration) ?? generations[3];
+  const color = generation.colors.find((item) => item.name === selectedColor) ?? generation.colors[0];
+  const compareLeft = generations.find((item) => item.id === compareA) ?? generations[0];
+  const compareRight = generations.find((item) => item.id === compareB) ?? generations[3];
+
+  const filteredInventory = useMemo(() => inventory.filter((unit) => {
+    return selectedCondition === "Todas" || unit.condition === selectedCondition;
+  }), [selectedCondition]);
+
+  const whatsappUrl = getWhatsAppUrl(WHATSAPP_BASE_MESSAGE);
+  const modelWhatsappUrl = getWhatsAppUrl("Hola, quiero consultar por el " + selectedVariant + " en iPhone Santa Marta.");
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
-    const lenis = new Lenis({ duration: 1.12, smoothWheel: true, syncTouch: false });
-    lenis.on("scroll", () => ScrollTrigger.update());
-
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
     const context = gsap.context(() => {
-      gsap.fromTo(".hero-copy > *", { y: 24, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.85, stagger: 0.12, ease: "power3.out", delay: 0.15
+      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
+        gsap.fromTo(
+          element,
+          { y: 34, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.82,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: element,
+              start: "top 88%",
+              once: true
+            }
+          }
+        );
       });
-      gsap.fromTo(".stage-frame", { y: 36, opacity: 0, scale: 0.97 }, {
-        y: 0, opacity: 1, scale: 1, duration: 1.2, ease: "power3.out", delay: 0.28
-      });
-      gsap.utils.toArray<HTMLElement>(".reveal").forEach((element) => {
-        gsap.fromTo(element, { y: 32, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 0.85, ease: "power3.out",
-          scrollTrigger: { trigger: element, start: "top 84%", once: true }
+      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((element) => {
+        gsap.to(element, {
+          yPercent: -8,
+          ease: "none",
+          scrollTrigger: {
+            trigger: element,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.7
+          }
         });
       });
-    }, heroRef);
+    });
 
-    return () => {
-      context.revert();
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-    };
+    return () => context.revert();
   }, []);
 
   useEffect(() => {
-    if (!isExpanded && !selectedCondition) return;
     const handleKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsExpanded(false);
-        setSelectedCondition(null);
-      }
+      if (event.key === "Escape") setMobileMenuOpen(false);
     };
     window.addEventListener("keydown", handleKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", handleKey);
-      document.body.style.overflow = "";
-    };
-  }, [isExpanded, selectedCondition]);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, []);
+
+  function chooseGeneration(id: string) {
+    const next = generations.find((item) => item.id === id);
+    if (!next) return;
+    setSelectedGeneration(id);
+    const defaultVariant = next.variants.find((variant) => variant.includes("Pro")) ?? next.variants[0];
+    setSelectedVariant(defaultVariant);
+    setSelectedColor(next.colors[0]?.name ?? "");
+  }
+
+  function chooseCondition(title: string) {
+    setSelectedCondition(title);
+    document.getElementById("inventario")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   return (
-    <main ref={heroRef} className="site-shell">
-      <div className="ambient-grain" aria-hidden="true" />
-      <header className="topbar">
-        <a className="brand" href="#inicio" aria-label="iPhone Santa Marta, inicio">
-          <span className="brand-mark">i</span>
-          <span className="brand-word">IPHONE <i>SANTA MARTA</i></span>
-        </a>
-        <nav className={mobileMenu ? "main-nav is-open" : "main-nav"} aria-label="Navegación principal">
-          <a className="active" href="#inicio" onClick={() => setMobileMenu(false)}>SHOWROOM</a>
-          <a href="#coleccion" onClick={() => setMobileMenu(false)}>COLECCIÓN</a>
-          <a href="#disponibles" onClick={() => setMobileMenu(false)}>DISPONIBLES</a>
-          <a href="#contacto" onClick={() => setMobileMenu(false)}>CONTACTO</a>
+    <main className="apple-store">
+      <div className="announcement-bar">
+        <span>iPhone Santa Marta</span>
+        <span>Una experiencia para descubrir tu próximo iPhone.</span>
+        <a href={whatsappUrl} target="_blank" rel="noreferrer">Atención por WhatsApp <ArrowUpRight size={12} /></a>
+      </div>
+
+      <header className="store-nav">
+        <Link href="#inicio" className="store-brand" aria-label="iPhone Santa Marta, inicio">
+          <span className="brand-symbol">i.</span>
+          <span>IPHONE <strong>SANTA MARTA</strong></span>
+        </Link>
+
+        <nav className={mobileMenuOpen ? "store-links is-open" : "store-links"} aria-label="Navegación principal">
+          <a href="#inicio" onClick={() => setMobileMenuOpen(false)}>Inicio</a>
+          <a href="#modelos" onClick={() => setMobileMenuOpen(false)}>iPhone</a>
+          <a href="#coleccion" onClick={() => setMobileMenuOpen(false)}>Colección</a>
+          <a href="#inventario" onClick={() => setMobileMenuOpen(false)}>Disponibles</a>
+          <a href="#comparar" onClick={() => setMobileMenuOpen(false)}>Comparar</a>
         </nav>
-        <a className="top-contact" href={contactHref} target="_blank" rel="noreferrer">
-          <MessageCircle size={16} /> <span>WhatsApp</span>
+
+        <a className="nav-buy" href={whatsappUrl} target="_blank" rel="noreferrer">
+          Consultar <ArrowUpRight size={14} />
         </a>
-        <button className="menu-toggle" type="button" onClick={() => setMobileMenu((value) => !value)} aria-label="Abrir menú">
-          {mobileMenu ? <X size={21} /> : <Menu size={21} />}
+        <button className="mobile-menu-toggle" onClick={() => setMobileMenuOpen((value) => !value)} aria-label="Abrir menú" type="button">
+          {mobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
       </header>
 
-      <section className="hero" id="inicio">
-        <div className="hero-copy">
-          <div className="eyebrow"><span className="eyebrow-line" /> SHOWROOM INTERACTIVO <span className="eyebrow-city">· COLOMBIA</span></div>
-          <h1>No lo mires.<br /><span>Explóralo.</span></h1>
-          <p className="hero-description">Descubre cada generación Pro en una experiencia hecha para tocar.</p>
-          <div className="hero-actions">
-            <a className="button button-primary" href="#coleccion">EXPLORAR MODELOS <ArrowRight size={17} /></a>
-            <span className="hero-micro">DISEÑO · TECNOLOGÍA · EXPERIENCIA</span>
+      <div className="product-subnav">
+        <div className="product-subnav-inner">
+          <span className="subnav-title">iPhone</span>
+          <nav aria-label="Secciones iPhone">
+            <a href="#modelos">Modelos</a>
+            <a href="#diseno">Diseño</a>
+            <a href="#colores">Colores</a>
+            <a href="#inventario">Unidades</a>
+            <a href="#comparar">Comparar</a>
+          </nav>
+          <a href={modelWhatsappUrl} className="subnav-cta" target="_blank" rel="noreferrer">Consultar <ArrowUpRight size={13} /></a>
+        </div>
+      </div>
+
+      <section className="intro-hero" id="inicio">
+        <div className="intro-copy" data-reveal>
+          <span className="eyebrow">IPHONE SANTA MARTA · COLOMBIA</span>
+          <h1>iPhone.<br /><span>Tu próxima historia.</span></h1>
+          <p>Descubre generaciones, explora acabados y encuentra el equipo que va contigo.</p>
+          <div className="intro-actions">
+            <a href="#modelos" className="pill-button primary">Explorar modelos <ArrowRight size={16} /></a>
+            <a href="#inventario" className="text-button">Ver unidades disponibles <ArrowDown size={15} /></a>
           </div>
-          <div className="scroll-cue"><span className="scroll-mouse"><i /></span><span>Desliza para descubrir</span><ArrowDown size={15} /></div>
         </div>
 
-        <div className="stage-frame">
-          <div className="stage-spotlight" />
-          <div className="stage-ring stage-ring-one" />
-          <div className="stage-ring stage-ring-two" />
-          <div className="stage-platform"><span /></div>
-          <div className="stage-label stage-label-top"><span /> IPHONE EN 3D · VISTA 360° <b>0{Number(selected) - 14}</b></div>
-          <div className="stage-model-viewer native-model-viewer">
-            <IPhoneModel color={generation.accent} isMax={family === "Pro Max"} generationId={generation.id} />
-            <div className="viewer-instruction"><RotateCw size={14} /> ARRASTRA EL IPHONE PARA GIRARLO</div>
-            <button className="viewer-expand-button" type="button" onClick={() => setIsExpanded(true)}>
-              <Move3D size={14} /> AMPLIAR EXPERIENCIA 3D <ArrowUpRight size={13} />
-            </button>
+        <div className="intro-product-wrap" data-reveal>
+          <div className="intro-product-glow" />
+          <div className="intro-product-image-shell">
+            <img src={generation.image} alt={generation.imageAlt} className="intro-product-image" />
           </div>
-          <div className="stage-side-mark"><span className="side-mark-active" /><i /><i /><i /></div>
+          <div className="intro-product-caption">
+            <span>GENERACIÓN {generation.id} · {generation.year}</span>
+            <strong>{generation.model} Pro</strong>
+          </div>
+          <div className="intro-index">01 <span>/ 04</span></div>
         </div>
 
-        <div className="hero-bottom">
-          <div className="hero-model-title">
-            <span>GENERACIÓN SELECCIONADA</span>
-            <strong>{displayModel}</strong>
-            <small>{generation.finish} · {generation.year}</small>
-          </div>
-          <div className="family-switch" role="group" aria-label="Seleccionar versión">
-            <button className={family === "Pro" ? "selected" : ""} onClick={() => setFamily("Pro")} type="button">PRO</button>
-            <button className={family === "Pro Max" ? "selected" : ""} onClick={() => setFamily("Pro Max")} type="button">PRO MAX</button>
-          </div>
-          <div className="generation-selector" aria-label="Elegir generación">
-            {generations.map((item) => (
-              <button
-                className={selected === item.id ? "generation-card selected" : "generation-card"}
-                key={item.id}
-                type="button"
-                onClick={() => setSelected(item.id)}
-                aria-pressed={selected === item.id}
-              >
-                <span className="generation-mini-photo"><img src={item.image} alt="" loading="lazy" /></span>
-                <span className="generation-card-copy"><small>iPhone</small><strong>{item.id} Pro</strong></span>
-                <span className="generation-arrow"><ArrowUpRight size={15} /></span>
-              </button>
-            ))}
-          </div>
-        </div>
+        <a href="#modelos" className="hero-scroll-cue"><span /> Desliza para explorar</a>
       </section>
 
-      <section className="manifesto-section" id="coleccion">
-        <div className="section-kicker reveal"><span>01</span> / LA COLECCIÓN</div>
-        <div className="manifesto-grid">
-          <div className="reveal">
-            <h2>Una generación.<br /><em>Mil formas</em> de sentirla.</h2>
+      <section className="generation-rail-section" id="modelos">
+        <div className="generation-rail-heading">
+          <div>
+            <span className="section-eyebrow">EXPLORA LA FAMILIA</span>
+            <h2>Encuentra tu generación.</h2>
           </div>
-          <div className="manifesto-side reveal">
-            <p>Explora los modelos Pro y Pro Max. Gíralos, acércate y descubre cada detalle antes de elegir tu próximo iPhone.</p>
-            <a className="text-link" href="#disponibles">DESCUBRIR UNIDADES <ArrowUpRight size={16} /></a>
-          </div>
+          <span className="rail-counter">0{generations.findIndex((item) => item.id === selectedGeneration) + 1} <i>/ 04</i></span>
         </div>
-        <div className="generation-showcase reveal">
-          <div className="showcase-visual">
-            <div className="showcase-orbit" />
-            <div className="showcase-glow" />
-            <div className="showcase-phone-native">
-              <IPhoneModel color={generation.accent} isMax={family === "Pro Max"} generationId={generation.id} />
-            </div>
-            <span className="showcase-coordinate">IPHONE SANTA MARTA · COLOMBIA</span>
-            <span className="showcase-number">0{Number(selected) - 14}</span>
-          </div>
-          <div className="showcase-copy">
-            <span className="showcase-overline">LA EXPERIENCIA PRO · {generation.year}</span>
-            <h3>{displayModel}</h3>
-            <p>{generation.tagline}</p>
-            <p className="showcase-note">{generation.note}</p>
-            <div className="showcase-details">
-              <div><small>ACABADO</small><b>{generation.finish}</b></div>
-              <div><small>FORMATO</small><b>{family}</b></div>
-            </div>
-            <button className="button button-outline" type="button" onClick={() => setIsExpanded(true)}>EXPLORAR EN 3D <Move3D size={16} /></button>
-          </div>
-        </div>
-      </section>
 
-      <section className="condition-section" id="disponibles">
-        <div className="section-kicker reveal"><span>02</span> / ENCUENTRA TU UNIDAD</div>
-        <div className="condition-heading reveal">
-          <h2>Tu próximo iPhone,<br /><em>a tu manera.</em></h2>
-          <p>Una buena elección empieza con información clara. Selecciona cómo prefieres recibir tu próximo equipo.</p>
-        </div>
-        <div className="condition-grid">
-          {conditions.map((condition, index) => (
+        <div className="generation-rail" role="tablist" aria-label="Seleccionar generación de iPhone">
+          {generations.map((item) => (
             <button
-              className="condition-card reveal"
-              key={condition.title}
+              key={item.id}
+              className={selectedGeneration === item.id ? "generation-tab is-active" : "generation-tab"}
+              onClick={() => chooseGeneration(item.id)}
+              role="tab"
+              aria-selected={selectedGeneration === item.id}
               type="button"
-              onClick={() => setSelectedCondition(condition.title)}
-              aria-label={"Explorar iPhones " + condition.title}
             >
-              <span className="condition-index">0{index + 1}</span>
-              <span className="condition-symbol"><span>{index === 0 ? "N" : index === 1 ? "↗" : index === 2 ? "↻" : "◈"}</span></span>
-              <strong>{condition.title}</strong>
-              <span className="condition-description">{condition.description}</span>
-              <span className="condition-status"><i /> EXPLORAR OPCIÓN <ArrowUpRight size={12} /></span>
+              <span className="generation-tab-image">
+                <img src={item.image} alt="" loading="lazy" />
+              </span>
+              <span className="generation-tab-name">{item.model}</span>
+              <span className="generation-tab-year">{item.year}</span>
+              <span className="generation-tab-line" />
             </button>
           ))}
         </div>
-        <div className="inventory-note reveal">
-          <div className="inventory-note-icon"><Sparkles size={19} /></div>
-          <div><b>Estamos preparando la selección.</b><p>Pronto encontrarás aquí fotografías, videos y detalles de cada unidad real.</p></div>
-          <a href={contactHref} target="_blank" rel="noreferrer" className="text-link">CONSULTAR <ArrowUpRight size={16} /></a>
+
+        <div className="generation-selected-panel" data-reveal>
+          <div className="generation-selected-copy">
+            <span className="section-eyebrow">LA FAMILIA {generation.id}</span>
+            <h3>{generation.headline}</h3>
+            <p>{generation.intro}</p>
+            <div className="variant-list">
+              {generation.variants.map((variant) => (
+                <Link
+                  key={variant}
+                  href={"/iphone/" + getModelSlug(generation.id, variant)}
+                  className={selectedVariant === variant ? "variant-pill selected" : "variant-pill"}
+                  onClick={() => setSelectedVariant(variant)}
+                >
+                  {variant.replace("iPhone " + generation.id + " ", "") || "Normal"}
+                  <ArrowUpRight size={13} />
+                </Link>
+              ))}
+            </div>
+            <Link href={"/iphone/" + getModelSlug(generation.id, selectedVariant)} className="underlined-link">
+              Explorar {selectedVariant} <ArrowUpRight size={15} />
+            </Link>
+          </div>
+          <div className="generation-selected-visual" style={{ "--generation-accent": color?.hex ?? generation.accent } as React.CSSProperties}>
+            <div className="selected-visual-glow" />
+            <img src={generation.image} alt={generation.imageAlt} loading="lazy" />
+            <span className="visual-side-label">{generation.imageNote}</span>
+          </div>
         </div>
       </section>
 
-      <section className="contact-section" id="contacto">
-        <div className="contact-light" />
-        <div className="section-kicker reveal"><span>03</span> / IPHONE SANTA MARTA</div>
-        <div className="contact-content reveal">
-          <span className="contact-overline">TU PRÓXIMO CAPÍTULO COMIENZA AQUÍ</span>
-          <h2>Hay un iPhone<br /><em>esperándote.</em></h2>
-          <p>Cuéntanos qué modelo buscas. Te ayudaremos a encontrar la unidad ideal.</p>
-          <a href={contactHref} target="_blank" rel="noreferrer" className="button button-primary"><MessageCircle size={17} /> HABLAR POR WHATSAPP <ArrowUpRight size={16} /></a>
+      <section className="story-intro" id="coleccion">
+        <div className="story-intro-inner" data-reveal>
+          <span className="section-eyebrow">UNA EXPERIENCIA IPHONE</span>
+          <h2>La diferencia está<br />en los <em>detalles.</em></h2>
+          <p>Una mirada más cercana al diseño, los acabados y los elementos que distinguen cada generación.</p>
         </div>
       </section>
 
-      <footer className="footer">
-        <a className="brand footer-brand" href="#inicio"><span className="brand-mark">i</span><span className="brand-word">IPHONE <i>SANTA MARTA</i></span></a>
-        <span>TECNOLOGÍA PARA DESCUBRIR.</span>
-        <span>IPHONE SANTA MARTA · SANTA MARTA, COLOMBIA</span>
+      <section className="design-story" id="diseno">
+        <div className="design-story-image" data-parallax>
+          <img src={generation.image} alt={generation.imageAlt} loading="lazy" />
+        </div>
+        <div className="design-story-copy" data-reveal>
+          <span className="section-eyebrow">01 — DISEÑO</span>
+          <h2>Una forma<br />de hacer las cosas.</h2>
+          <p>Explora el perfil, los materiales y los detalles visuales de cada generación. Las imágenes son referencias del modelo; las fotografías de cada equipo a la venta estarán en su ficha individual.</p>
+          <a href="#colores" className="underlined-link">Descubrir acabados <ArrowRight size={15} /></a>
+        </div>
+      </section>
+
+      <section className="camera-story">
+        <div className="camera-story-copy" data-reveal>
+          <span className="section-eyebrow">02 — CÁMARAS</span>
+          <h2>Acércate<br />a cada detalle.</h2>
+          <p>La cámara es una de las señas visuales de cada generación Pro. Observa el diseño de sus módulos y compáralos entre modelos.</p>
+          <span className="camera-story-note">Las características técnicas se muestran en la página de cada modelo con su fuente oficial.</span>
+        </div>
+        <div className="camera-story-visual" data-reveal>
+          <div className="camera-detail-image">
+            <img src={generation.image} alt={"Detalle visual de " + generation.model} loading="lazy" />
+          </div>
+          <div className="camera-detail-caption">
+            <span>GENERACIÓN {generation.id}</span>
+            <span>DETALLE DE DISEÑO</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="color-story" id="colores">
+        <div className="color-story-heading" data-reveal>
+          <span className="section-eyebrow">03 — ACABADOS</span>
+          <h2>Un color que<br /><em>habla de ti.</em></h2>
+          <p>Selecciona un acabado de referencia para explorar la paleta de {generation.model} Pro.</p>
+        </div>
+        <div className="color-stage" style={{ "--selected-color": color?.hex ?? generation.accent } as React.CSSProperties} data-reveal>
+          <div className="color-stage-halo" />
+          <div className="color-stage-product">
+            <img src={generation.image} alt={generation.imageAlt} loading="lazy" />
+          </div>
+          <div className="color-stage-label">
+            <span>ACABADO SELECCIONADO</span>
+            <strong>{color?.name ?? generation.colors[0]?.name}</strong>
+          </div>
+        </div>
+        <div className="color-picker">
+          {generation.colors.map((item) => (
+            <button
+              key={item.name}
+              type="button"
+              className={selectedColor === item.name ? "color-swatch active" : "color-swatch"}
+              onClick={() => setSelectedColor(item.name)}
+              aria-label={"Seleccionar color " + item.name}
+              aria-pressed={selectedColor === item.name}
+            >
+              <span style={{ backgroundColor: item.hex }} />
+              <small>{item.name}</small>
+              {selectedColor === item.name ? <Check size={13} /> : null}
+            </button>
+          ))}
+        </div>
+        <p className="color-note">Los acabados pueden variar según la versión y la unidad. Confirma el color exacto en las fotografías del equipo publicado.</p>
+      </section>
+
+      <section className="condition-story" id="condiciones">
+        <div className="condition-story-heading" data-reveal>
+          <span className="section-eyebrow">ELIGE CÓMO LO QUIERES</span>
+          <h2>Tu próximo iPhone,<br /><em>a tu manera.</em></h2>
+          <p>La condición de cada equipo se explica con transparencia. Selecciona una categoría para consultar las unidades.</p>
+        </div>
+        <div className="condition-story-grid">
+          {conditions.map((condition, index) => (
+            <button className="condition-story-card" key={condition.slug} onClick={() => chooseCondition(condition.title)} type="button">
+              <span className="condition-card-index">0{index + 1}</span>
+              <span className="condition-card-icon">{index === 0 ? <Sparkles size={23} /> : index === 1 ? <ShieldCheck size={23} /> : index === 2 ? <PackageCheck size={23} /> : <Search size={23} />}</span>
+              <strong>{condition.title}</strong>
+              <span>{condition.description}</span>
+              <i>Explorar categoría <ArrowUpRight size={14} /></i>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="inventory-story" id="inventario">
+        <div className="inventory-heading" data-reveal>
+          <div>
+            <span className="section-eyebrow">CATÁLOGO IPHONE SANTA MARTA</span>
+            <h2>Encuentra tu unidad.</h2>
+            <p>Fotografías y videos de los equipos reales. Cada unidad tiene su propia ficha.</p>
+          </div>
+          <span className="inventory-count">{filteredInventory.length.toString().padStart(2, "0")} UNIDADES</span>
+        </div>
+
+        <div className="inventory-filters" aria-label="Filtrar inventario por condición">
+          {["Todas", ...conditions.map((condition) => condition.title)].map((condition) => (
+            <button
+              type="button"
+              key={condition}
+              onClick={() => setSelectedCondition(condition)}
+              className={selectedCondition === condition ? "inventory-filter active" : "inventory-filter"}
+              aria-pressed={selectedCondition === condition}
+            >
+              {condition}
+            </button>
+          ))}
+        </div>
+
+        {filteredInventory.length > 0 ? (
+          <div className="inventory-grid">
+            {filteredInventory.map((unit) => (
+              <Link href={"/iphone/unidad/" + unit.slug} className="inventory-product" key={unit.id}>
+                <div className="inventory-product-image">
+                  {unit.photos[0] ? <img src={unit.photos[0]} alt={unit.model + " " + unit.color} loading="lazy" /> : <span>Fotografías próximas</span>}
+                  <span className={"stock-status " + unit.status.toLowerCase().replace(/\s+/g, "-")}>{unit.status}</span>
+                </div>
+                <div className="inventory-product-meta">
+                  <span>{unit.condition} · {unit.storage}</span>
+                  <strong>{unit.model}</strong>
+                  <div><b>{formatPrice(unit.priceCop)}</b><span>{unit.color}</span></div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <div className="inventory-empty" data-reveal>
+            <div className="inventory-empty-icon"><Search size={24} /></div>
+            <span className="section-eyebrow">ESTAMOS PREPARANDO EL CATÁLOGO</span>
+            <h3>{selectedCondition === "Todas" ? "Muy pronto, equipos reales para explorar." : "Estamos preparando esta selección."}</h3>
+            <p>Aún no hay unidades publicadas en esta categoría. Escríbenos y te confirmaremos la disponibilidad real.</p>
+            <a href={getWhatsAppUrl("Hola, quiero consultar por iPhones " + (selectedCondition === "Todas" ? "disponibles" : "en condición " + selectedCondition) + ".")} target="_blank" rel="noreferrer" className="pill-button primary">
+              Consultar por WhatsApp <ArrowUpRight size={16} />
+            </a>
+          </div>
+        )}
+      </section>
+
+      <section className="compare-story" id="comparar">
+        <div className="compare-heading" data-reveal>
+          <span className="section-eyebrow">COMPARA GENERACIONES</span>
+          <h2>Encuentra tu<br /><em>mejor versión.</em></h2>
+          <p>Compara las familias disponibles y consulta qué unidades reales tenemos para cada generación.</p>
+        </div>
+        <div className="compare-selectors">
+          <label>
+            <span>PRIMER MODELO</span>
+            <select value={compareA} onChange={(event) => setCompareA(event.target.value)}>
+              {generations.map((item) => <option value={item.id} key={item.id}>{item.model} · {item.year}</option>)}
+            </select>
+          </label>
+          <span className="compare-vs">VS</span>
+          <label>
+            <span>SEGUNDO MODELO</span>
+            <select value={compareB} onChange={(event) => setCompareB(event.target.value)}>
+              {generations.map((item) => <option value={item.id} key={item.id}>{item.model} · {item.year}</option>)}
+            </select>
+          </label>
+        </div>
+        <div className="compare-table">
+          <div className="compare-column">
+            <span>{compareLeft.year}</span>
+            <h3>{compareLeft.model} Pro</h3>
+            <div className="compare-product-image"><img src={compareLeft.image} alt={compareLeft.imageAlt} loading="lazy" /></div>
+            <div className="compare-row"><small>VERSIONES</small><strong>{compareLeft.variants.join(" · ")}</strong></div>
+            <div className="compare-row"><small>ACABADOS DE REFERENCIA</small><strong>{compareLeft.colors.map((item) => item.name).join(" · ")}</strong></div>
+            <Link href={"/iphone/" + getModelSlug(compareLeft.id, compareLeft.variants.find((item) => item.includes("Pro")) ?? compareLeft.variants[0])} className="underlined-link">Explorar modelo <ArrowUpRight size={14} /></Link>
+          </div>
+          <div className="compare-column">
+            <span>{compareRight.year}</span>
+            <h3>{compareRight.model} Pro</h3>
+            <div className="compare-product-image"><img src={compareRight.image} alt={compareRight.imageAlt} loading="lazy" /></div>
+            <div className="compare-row"><small>VERSIONES</small><strong>{compareRight.variants.join(" · ")}</strong></div>
+            <div className="compare-row"><small>ACABADOS DE REFERENCIA</small><strong>{compareRight.colors.map((item) => item.name).join(" · ")}</strong></div>
+            <Link href={"/iphone/" + getModelSlug(compareRight.id, compareRight.variants.find((item) => item.includes("Pro")) ?? compareRight.variants[0])} className="underlined-link">Explorar modelo <ArrowUpRight size={14} /></Link>
+          </div>
+        </div>
+        <p className="compare-note">Esta comparación organiza generaciones y acabados de referencia. Las capacidades, precios y condiciones se confirman en las fichas de cada unidad.</p>
+      </section>
+
+      <section className="final-cta">
+        <div className="final-cta-inner" data-reveal>
+          <span className="section-eyebrow">IPHONE SANTA MARTA</span>
+          <h2>Tu próximo iPhone<br /><em>empieza aquí.</em></h2>
+          <p>Cuéntanos qué modelo buscas. Te ayudaremos a consultar las unidades disponibles.</p>
+          <a href={whatsappUrl} target="_blank" rel="noreferrer" className="pill-button dark">Hablar por WhatsApp <ArrowUpRight size={16} /></a>
+        </div>
+        <div className="final-cta-visual">
+          <img src={generation.image} alt={generation.imageAlt} loading="lazy" />
+        </div>
+      </section>
+
+      <footer className="store-footer">
+        <div className="footer-main">
+          <div>
+            <Link href="#inicio" className="store-brand footer-brand"><span className="brand-symbol">i.</span><span>IPHONE <strong>SANTA MARTA</strong></span></Link>
+            <p>Una experiencia para descubrir tu próximo iPhone.</p>
+          </div>
+          <div className="footer-links">
+            <div><strong>Explorar</strong><a href="#modelos">Generaciones</a><a href="#coleccion">Diseño</a><a href="#colores">Colores</a></div>
+            <div><strong>Comprar</strong><a href="#inventario">Unidades</a><a href="#condiciones">Condiciones</a><a href="#comparar">Comparar</a></div>
+            <div><strong>Contacto</strong><a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a><span>Santa Marta, Colombia</span></div>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© IPHONE SANTA MARTA · SANTA MARTA, COLOMBIA</span>
+          <span>Fotos de referencia por modelo. Cada unidad tendrá imágenes propias.</span>
+        </div>
       </footer>
-
-      {isExpanded && (
-        <div className="model-modal" role="dialog" aria-modal="true" aria-label={"Explorar " + displayModel + " en 3D"}>
-          <button className="modal-backdrop" aria-label="Cerrar vista 3D" onClick={() => setIsExpanded(false)} />
-          <div className="modal-panel">
-            <div className="modal-topline"><span>IPHONE SANTA MARTA <i>/ EXPLORACIÓN 3D · 360°</i></span><button type="button" onClick={() => setIsExpanded(false)} aria-label="Cerrar"><X size={20} /></button></div>
-            <div className="photo-modal-main">
-              <div className="modal-photo-stage">
-                <IPhoneModel color={generation.accent} isMax={family === "Pro Max"} expanded generationId={generation.id} />
-                <span className="modal-drag-hint"><RotateCw size={14} /> ARRASTRA PARA GIRAR · USA LA RUEDA PARA ACERCAR</span>
-              </div>
-              <div className="modal-details">
-                <span className="showcase-overline">GENERACIÓN {generation.id} · {family.toUpperCase()}</span>
-                <h2>{displayModel}</h2>
-                <p>{generation.tagline}</p>
-                <div className="modal-fact"><span>ACABADO DE REFERENCIA</span><b>{generation.finish}</b></div>
-                <div className="modal-fact"><span>GENERACIÓN</span><b>{generation.year}</b></div>
-                <a href={contactHref} target="_blank" rel="noreferrer" className="button button-primary">CONSULTAR ESTE MODELO <ArrowUpRight size={16} /></a>
-                <small className="modal-disclaimer">Modelo 3D original del showroom, renderizado localmente en la página. Es una representación visual de referencia; las fotografías, el estado y las especificaciones de cada unidad real se publicarán en su ficha.</small>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {activeCondition && (
-        <div className="model-modal condition-modal" role="dialog" aria-modal="true" aria-label={"Categoría " + activeCondition.title}>
-          <button className="modal-backdrop" aria-label="Cerrar categoría" onClick={() => setSelectedCondition(null)} />
-          <div className="condition-modal-panel">
-            <div className="modal-topline"><span>IPHONE SANTA MARTA <i>/ CONDICIÓN DEL EQUIPO</i></span><button type="button" onClick={() => setSelectedCondition(null)} aria-label="Cerrar"><X size={20} /></button></div>
-            <div className="condition-modal-content">
-              <span className="showcase-overline">ELIGE CON TRANQUILIDAD</span>
-              <h2>{activeCondition.title}</h2>
-              <p>{activeCondition.detail}</p>
-              <div className="condition-modal-info">
-                <Sparkles size={19} />
-                <div><b>Consulta las unidades disponibles</b><span>El catálogo de esta categoría se está preparando. Escríbenos y te confirmaremos los equipos reales, su estado y sus fotografías.</span></div>
-              </div>
-              <a href={conditionHref} target="_blank" rel="noreferrer" className="button button-primary"><MessageCircle size={17} /> PREGUNTAR POR {activeCondition.title.toUpperCase()} <ArrowUpRight size={16} /></a>
-              <button className="condition-modal-back" type="button" onClick={() => setSelectedCondition(null)}>VOLVER A LAS CATEGORÍAS</button>
-            </div>
-          </div>
-        </div>
-      )}
     </main>
   );
 }
