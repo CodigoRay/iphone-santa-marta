@@ -1,43 +1,43 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ModelDetail from "@/components/model-detail";
-import { generations, getModelBySlug, getModelSlug } from "@/lib/catalog";
+import { getGeneration, getPhoneModelBySlug, iphoneModels } from "@/lib/catalog";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
 export function generateStaticParams() {
-  return generations.flatMap((generation) =>
-    generation.variants.map((variant) => ({
-      slug: getModelSlug(generation.id, variant)
-    }))
-  );
+  return iphoneModels.map((model) => ({ slug: model.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const model = getModelBySlug(slug);
+  const model = getPhoneModelBySlug(slug);
   if (!model) {
     return { title: "Modelo no encontrado | iPhone Santa Marta" };
   }
 
+  const generation = getGeneration(model.generation);
   return {
-    title: model.variant + " | iPhone Santa Marta",
-    description: "Explora " + model.variant + ", consulta sus acabados de referencia y pregunta por unidades disponibles en Santa Marta.",
+    title: model.name + " | iPhone Santa Marta",
+    description: model.shortDescription + " Consulta unidades disponibles en Santa Marta.",
     alternates: { canonical: "/iphone/" + slug },
     openGraph: {
-      title: model.variant + " | iPhone Santa Marta",
-      description: "Descubre el modelo y consulta unidades reales disponibles.",
-      images: [{ url: model.generation.image, alt: model.generation.imageAlt }]
+      title: model.name + " | iPhone Santa Marta",
+      description: model.shortDescription,
+      ...(generation ? { images: [{ url: generation.image, alt: generation.imageAlt }] } : {})
     }
   };
 }
 
 export default async function IPhoneModelPage({ params }: PageProps) {
   const { slug } = await params;
-  const model = getModelBySlug(slug);
+  const model = getPhoneModelBySlug(slug);
   if (!model) notFound();
 
-  return <ModelDetail generation={model.generation} variant={model.variant} />;
+  const generation = getGeneration(model.generation);
+  if (!generation) notFound();
+
+  return <ModelDetail generation={generation} variant={model.name} model={model} />;
 }
