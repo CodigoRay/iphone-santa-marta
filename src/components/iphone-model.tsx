@@ -2,7 +2,7 @@
 
 import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
-import { ContactShadows, Float, OrbitControls, RoundedBox } from "@react-three/drei";
+import { ContactShadows, Environment, Float, Lightformer, OrbitControls, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 
 type Props = {
@@ -241,9 +241,15 @@ export default function IPhoneModel({ color, isMax = false, expanded = false, ge
       fallback={<div className="model-fallback">Vista 3D no disponible en este dispositivo.</div>}
     >
       <Suspense fallback={null}>
-        <ambientLight intensity={0.95} />
-        <hemisphereLight args={["#dce8f7", "#111821", 1.15]} />
-        <directionalLight position={[-4, 5, -5]} intensity={3.6} color="#f2f6ff" />
+        <ambientLight intensity={0.72} />
+        <hemisphereLight args={["#dce8f7", "#111821", 0.85]} />
+        <Environment resolution={128} environmentIntensity={1.25}>
+          <Lightformer form="rect" intensity={4.2} color="#f5f7fb" position={[0, 4, -4]} rotation={[Math.PI / 2, 0, 0]} scale={[7, 3, 1]} />
+          <Lightformer form="rect" intensity={3.2} color="#8fb9ec" position={[-4, 1, -1]} rotation={[0, Math.PI / 3, 0]} scale={[3, 6, 1]} />
+          <Lightformer form="rect" intensity={2.8} color="#f1d5bd" position={[4, 1, 1]} rotation={[0, -Math.PI / 3, 0]} scale={[3, 6, 1]} />
+          <Lightformer form="ring" intensity={2.1} color="#d7e5f7" position={[0, -1, 3]} rotation={[Math.PI / 2, 0, 0]} scale={[5, 5, 1]} />
+        </Environment>
+        <directionalLight position={[-4, 5, -5]} intensity={2.8} color="#f2f6ff" />
         <directionalLight position={[4, 1, 4]} intensity={1.9} color="#8ebfff" />
         <pointLight position={[0, 4, -2]} intensity={22} color="#d9e8ff" distance={9} />
         <pointLight position={[-4, -1, -2]} intensity={12} color="#7696c6" distance={8} />
@@ -264,6 +270,8 @@ export default function IPhoneModel({ color, isMax = false, expanded = false, ge
           autoRotateSpeed={0.42}
           rotateSpeed={0.68}
           zoomSpeed={0.65}
+          enableDamping
+          dampingFactor={0.065}
         />
       </Suspense>
     </Canvas>
