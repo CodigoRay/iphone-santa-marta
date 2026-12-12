@@ -7,6 +7,9 @@ export type Generation = {
   finish: string;
   tagline: string;
   note: string;
+  image: string;
+  imageAlt: string;
+  imageCredit: string;
 };
 
 export const generations: Generation[] = [
@@ -18,7 +21,10 @@ export const generations: Generation[] = [
     accentRgb: "185,183,174",
     finish: "Titanio natural",
     tagline: "Ligero. Potente. Atemporal.",
-    note: "Una generación Pro que sigue destacando por su diseño y rendimiento."
+    note: "Una generación Pro que sigue destacando por su diseño y rendimiento.",
+    image: "https://www.3brothersmobiles.com.au/cdn/shop/files/639204-Product-0-I-638301466205516450_2048x2048.jpg?v=1696905523",
+    imageAlt: "iPhone 15 Pro en titanio natural, vista frontal y posterior",
+    imageCredit: "Imagen de referencia de distribuidor"
   },
   {
     id: "16",
@@ -26,19 +32,25 @@ export const generations: Generation[] = [
     year: "2024",
     accent: "#c8a77d",
     accentRgb: "200,167,125",
-    finish: "Titanio desierto",
+    finish: "Titanio del desierto",
     tagline: "Control en cada detalle.",
-    note: "Una experiencia Pro pensada para crear, capturar y explorar."
+    note: "Una experiencia Pro pensada para crear, capturar y explorar.",
+    image: "https://media.hifi.lu/sys-master/products/9433283690526/2160x2160.51006664_01.webp",
+    imageAlt: "iPhone 16 Pro en titanio del desierto, vista frontal y posterior",
+    imageCredit: "Imagen de referencia de distribuidor"
   },
   {
     id: "17",
     model: "iPhone 17 Pro",
     year: "2025",
-    accent: "#e47b48",
-    accentRgb: "228,123,72",
-    finish: "Naranja cósmico",
+    accent: "#1e3358",
+    accentRgb: "30,51,88",
+    finish: "Azul oscuro",
     tagline: "Potencia que se siente.",
-    note: "Una nueva expresión de la familia Pro."
+    note: "Una nueva expresión de la familia Pro.",
+    image: "https://www.pbtech.co.nz/imgprod/M/P/MPHAPP817212.jpg?h=3366490703",
+    imageAlt: "iPhone 17 Pro en azul oscuro, vista frontal y posterior",
+    imageCredit: "Imagen de referencia de distribuidor"
   },
   {
     id: "18",
@@ -48,15 +60,34 @@ export const generations: Generation[] = [
     accentRgb: "120,51,68",
     finish: "Borgoña",
     tagline: "La nueva expresión Pro.",
-    note: "Una generación Pro con acabados en negro, plata, glaciar y borgoña."
+    note: "Un diseño Pro unibody con acabados negro, plata, glaciar y borgoña.",
+    image: "https://creativehub.teliacompany.com/transform/22bdc863-72ed-46e8-84b6-ef5e16a06e11/iPhone_18_Pro_Burgundy_PDP_Image_Position_1__fi-FI?io=transform%3Afill%2Cwidth%3A900&quality=95",
+    imageAlt: "iPhone 18 Pro en borgoña, vista frontal y posterior",
+    imageCredit: "Imagen de referencia de producto"
   }
 ];
 
 export const conditions = [
-  { title: "Nuevos", description: "Equipos nuevos y sellados." },
-  { title: "Usados como nuevos", description: "Equipos usados en excelente estado." },
-  { title: "Reacondicionados", description: "Equipos revisados, con condición detallada." },
-  { title: "De exhibición", description: "Unidades de exposición con información transparente." }
+  {
+    title: "Nuevos",
+    description: "Equipos nuevos y sellados.",
+    detail: "Equipos sin uso, con empaque y accesorios según la unidad publicada."
+  },
+  {
+    title: "Usados como nuevos",
+    description: "Equipos usados en excelente estado.",
+    detail: "Unidades usadas y cuidadas. Cada ficha indicará batería, detalles estéticos y accesorios."
+  },
+  {
+    title: "Reacondicionados",
+    description: "Equipos revisados, con condición detallada.",
+    detail: "Unidades revisadas. La ficha explicará qué se comprobó y qué componentes fueron intervenidos."
+  },
+  {
+    title: "De exhibición",
+    description: "Unidades de exposición con información transparente.",
+    detail: "Equipos que estuvieron en exhibición. Se publicará su estado físico, batería y contenido incluido."
+  }
 ];
 
 export function getWhatsAppUrl(message: string) {
