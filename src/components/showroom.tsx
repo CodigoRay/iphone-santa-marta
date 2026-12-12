@@ -1,16 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
-import ScrollTrigger from "gsap/ScrollTrigger";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Check,
-  ChevronLeft,
-  ChevronRight,
   Menu,
   MessageCircle,
   Move3D,
@@ -29,7 +27,6 @@ export default function Showroom() {
   const [isExpanded, setIsExpanded] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
-  const introRef = useRef<HTMLDivElement>(null);
 
   const generation = generations.find((item) => item.id === selected) ?? generations[2];
   const displayModel = generation.model.replace("Pro", family === "Pro Max" ? "Pro Max" : "Pro");
@@ -78,7 +75,6 @@ export default function Showroom() {
     };
   }, [isExpanded]);
 
-  const changeGeneration = (id: string) => setSelected(id);
   const contactHref = getWhatsAppUrl("Hola, estoy explorando iPhone Santa Marta y quiero conocer las unidades disponibles de " + displayModel + ".");
 
   return (
@@ -144,10 +140,10 @@ export default function Showroom() {
                 className={selected === item.id ? "generation-card selected" : "generation-card"}
                 key={item.id}
                 type="button"
-                onClick={() => changeGeneration(item.id)}
+                onClick={() => setSelected(item.id)}
                 aria-pressed={selected === item.id}
               >
-                <span className="generation-mini-phone" style={{ "--phone-accent": item.accent } as React.CSSProperties}><i /><b /><b /><b /></span>
+                <span className="generation-mini-phone" style={{ "--phone-accent": item.accent } as CSSProperties}><i /><b /><b /><b /></span>
                 <span className="generation-card-copy"><small>iPhone</small><strong>{item.id} Pro</strong></span>
                 <span className="generation-arrow"><ArrowUpRight size={15} /></span>
               </button>
@@ -179,7 +175,7 @@ export default function Showroom() {
           </div>
           <div className="showcase-copy">
             <span className="showcase-overline">LA EXPERIENCIA PRO · {generation.year}</span>
-            <h3>{generation.model.replace("Pro", family === "Pro Max" ? "Pro Max" : "Pro")}</h3>
+            <h3>{displayModel}</h3>
             <p>{generation.tagline}</p>
             <p className="showcase-note">{generation.note}</p>
             <div className="showcase-details">
