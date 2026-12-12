@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -11,8 +10,6 @@ import {
   ArrowUpRight,
   Menu,
   MessageCircle,
-  Move3D,
-  RotateCw,
   Sparkles,
   X
 } from "lucide-react";
