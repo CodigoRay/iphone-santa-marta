@@ -53,7 +53,7 @@ export default function Showroom() {
   const color = modelColors.find((item) => item.name === selectedColor) ?? modelColors[0];
   const phoneImageStyle = { "--phone-image-filter": color?.imageFilter ?? "none" } as CSSProperties & { ["--phone-image-filter"]: string };
   const compareLeft = iphoneModels.find((item) => item.slug === compareA) ?? iphoneModels[2];
-  const compareRight = iphoneModels.find((item) => item.slug === compareB) ?? iphoneModels[13];
+  const compareRight = iphoneModels.find((item) => item.slug === compareB) ?? iphoneModels[iphoneModels.length - 1];
 
   const filteredInventory = useMemo(() => inventory.filter((unit) => {
     return selectedCondition === "Todas" || unit.condition === selectedCondition;
