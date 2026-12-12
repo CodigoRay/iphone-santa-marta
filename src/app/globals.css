@@ -603,3 +603,61 @@ img { max-width: 100%; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+.model-back { display: inline-flex; align-items: center; gap: 7px; color: #55555c; font-size: 10px; }
+.model-back:hover { color: #0066cc; }
+.model-page-image-note { display: block; margin: 0 auto; color: #85858c; font-size: 9px; }
+.model-detail-colors { display: flex; justify-content: center; flex-wrap: wrap; gap: 22px; margin: 35px auto; }
+.model-detail-color { display: flex; flex-direction: column; align-items: center; gap: 9px; min-width: 73px; }
+.model-detail-color > span { width: 33px; height: 33px; border: 1px solid rgba(0,0,0,.15); border-radius: 50%; box-shadow: inset 0 1px 2px rgba(255,255,255,.4),0 2px 6px rgba(0,0,0,.08); }
+.model-detail-color small { color: #67676e; font-size: 9px; }
+.model-detail-note {
+  max-width: 760px; margin: 35px auto 20px; padding: 18px 20px;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  border: 1px solid #dedee2; border-radius: 13px; background: #f8f8fa;
+  color: #5f6067; font-size: 10px; line-height: 1.6; text-align: left;
+}
+.model-detail-note svg { flex: 0 0 auto; color: #39825a; }
+.model-page-soft { background: #f5f5f7; }
+.model-page-variants a { display: inline-flex; align-items: center; gap: 6px; }
+.model-page-footer {
+  padding: 28px clamp(22px,7vw,100px); display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  border-top: 1px solid #dddde2; background: #f5f5f7; color: #7b7b82; font-size: 9px;
+}
+.unit-page { min-height: 100vh; background: #f5f5f7; }
+.unit-detail-layout {
+  width: min(1180px,calc(100% - 44px)); margin: 0 auto;
+  padding: 75px 0 100px; display: grid; grid-template-columns: 1.12fr .88fr; gap: clamp(35px,6vw,90px);
+}
+.unit-media-column { min-width: 0; }
+.unit-main-photo {
+  height: 570px; display: grid; place-items: center; overflow: hidden; border-radius: 22px;
+  background: linear-gradient(135deg,#f0f0f3,#e5e6e9);
+}
+.unit-main-photo img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.unit-main-photo span { color: #8a8a91; font-size: 11px; }
+.unit-photo-grid { margin-top: 12px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.unit-photo-grid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 14px; background: #e8e8eb; }
+.unit-video-list { margin-top: 15px; display: grid; gap: 13px; }
+.unit-video-list video { width: 100%; max-height: 440px; border-radius: 15px; background: #101114; }
+.unit-purchase-column { position: sticky; top: 140px; align-self: start; padding-top: 8px; }
+.unit-status { display: inline-flex; margin-top: 23px; padding: 6px 10px; border-radius: 99px; color: #fff; background: #23844c; font-size: 8px; letter-spacing: .07em; }
+.unit-status.reservado { background: #986a25; }
+.unit-status.vendido { background: #77777d; }
+.unit-purchase-column h1 { margin: 15px 0 7px; font: 700 clamp(35px,4.5vw,54px)/1.04 var(--font-display); letter-spacing: -.065em; }
+.unit-price { margin: 0 0 24px; color: #48484f; font: 600 21px var(--font-display); }
+.unit-spec-list { margin: 21px 0; border-top: 1px solid #d8d8dd; }
+.unit-spec-list > div { padding: 13px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid #e2e2e6; }
+.unit-spec-list span { color: #82828a; font-size: 8px; letter-spacing: .14em; }
+.unit-spec-list strong { max-width: 60%; text-align: right; font-size: 10px; font-weight: 600; line-height: 1.55; }
+.unit-whatsapp { margin-top: 12px; }
+.unit-unavailable { margin-top: 15px; padding: 14px; border-radius: 10px; background: #e8e8ec; color: #57575e; font-size: 10px; line-height: 1.6; }
+.unit-trust-note { margin-top: 20px; color: #888890; font-size: 9px; line-height: 1.6; }
+@media (max-width: 700px) {
+  .model-page-footer { flex-direction: column; align-items: flex-start; }
+  .unit-detail-layout { grid-template-columns: 1fr; width: calc(100% - 34px); padding: 35px 0 70px; gap: 30px; }
+  .unit-main-photo { height: 360px; border-radius: 15px; }
+  .unit-purchase-column { position: static; }
+  .unit-purchase-column h1 { font-size: 38px; }
+}
