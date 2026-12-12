@@ -51,6 +51,10 @@ export default function Showroom() {
   const generation = generations.find((item) => item.id === selected) ?? generations[2];
   const displayModel = generation.model.replace("Pro", family === "Pro Max" ? "Pro Max" : "Pro");
   const activeCondition = conditions.find((item) => item.title === selectedCondition);
+  const activeModelId = family === "Pro Max" ? generation.sketchfabProMaxId : generation.sketchfabId;
+  const activeModelCreator = family === "Pro Max" ? generation.modelMaxCreator : generation.modelCreator;
+  const activeModelUrl = family === "Pro Max" ? generation.modelMaxUrl : generation.modelUrl;
+  const activeModelNotice = family === "Pro Max" ? generation.modelMaxNotice : generation.modelNotice;
   const contactHref = getWhatsAppUrl("Hola, estoy explorando iPhone Santa Marta y quiero conocer las unidades disponibles de " + displayModel + ".");
   const conditionHref = getWhatsAppUrl("Hola, quiero consultar iPhones en condición: " + (selectedCondition ?? "") + ". ¿Qué unidades tienen disponibles?");
 
@@ -142,14 +146,14 @@ export default function Showroom() {
           <div className="stage-platform"><span /></div>
           <div className="stage-label stage-label-top"><span /> IPHONE EN 3D · VISTA 360° <b>0{Number(selected) - 14}</b></div>
           <div className="stage-model-viewer">
-            {!isExpanded && <SketchfabViewer modelId={generation.sketchfabId} title={displayModel} className="sketchfab-viewer" loading="eager" />}
+            {!isExpanded && <SketchfabViewer modelId={activeModelId} title={displayModel} className="sketchfab-viewer" loading="eager" />}
             <div className="viewer-instruction"><RotateCw size={14} /> ARRASTRA EL IPHONE PARA GIRARLO</div>
             <button className="viewer-expand-button" type="button" onClick={() => setIsExpanded(true)}>
               <Move3D size={14} /> AMPLIAR EXPERIENCIA 3D <ArrowUpRight size={13} />
             </button>
           </div>
-          <a className="model-credit" href={generation.modelUrl} target="_blank" rel="noreferrer">
-            Modelo 3D: {generation.modelCreator} · Sketchfab · CC Attribution
+          <a className="model-credit" href={activeModelUrl} target="_blank" rel="noreferrer">
+            Modelo 3D: {activeModelCreator} · Sketchfab · CC Attribution
           </a>
           <div className="stage-side-mark"><span className="side-mark-active" /><i /><i /><i /></div>
         </div>
@@ -280,10 +284,10 @@ export default function Showroom() {
                 <p>{generation.tagline}</p>
                 <div className="modal-fact"><span>ACABADO DE REFERENCIA</span><b>{generation.finish}</b></div>
                 <div className="modal-fact"><span>GENERACIÓN</span><b>{generation.year}</b></div>
-                <div className="modal-fact"><span>MODELO 3D</span><b>{generation.modelCreator} · CC Attribution</b></div>
+                <div className="modal-fact"><span>MODELO 3D</span><b>{activeModelCreator} · CC Attribution</b></div>
                 <a href={generation.modelUrl} target="_blank" rel="noreferrer" className="model-source-link">VER AUTOR Y LICENCIA EN SKETCHFAB <ArrowUpRight size={13} /></a>
                 <a href={contactHref} target="_blank" rel="noreferrer" className="button button-primary">CONSULTAR ESTE MODELO <ArrowUpRight size={16} /></a>
-                <small className="modal-disclaimer">{generation.modelNotice} Es una visualización ilustrativa, no una fotografía de una unidad a la venta. Las características exactas se confirmarán en la ficha del equipo.</small>
+                <small className="modal-disclaimer">{activeModelNotice} Es una visualización ilustrativa, no una fotografía de una unidad a la venta. La geometría corresponde a la versión seleccionada; los colores y especificaciones de la unidad real se confirmarán en su ficha.</small>
               </div>
             </div>
           </div>
