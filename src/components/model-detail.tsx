@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, MessageCircle, ShieldCheck } from "lucide-react";
 import type { IPhoneGeneration } from "@/lib/catalog";
-import { getWhatsAppUrl } from "@/lib/catalog";
+import { getModelSlug, getWhatsAppUrl } from "@/lib/catalog";
 
 type Props = {
   generation: IPhoneGeneration;
@@ -90,7 +90,7 @@ export default function ModelDetail({ generation, variant }: Props) {
         <p>La familia puede incluir distintas dimensiones y configuraciones. Revisa la versión específica antes de consultar una unidad.</p>
         <div className="model-page-variants">
           {variants.map((item) => (
-            <Link href={"/iphone/" + item.toLowerCase().replace("iphone " + generation.id, "").trim().replace(/\s+/g, "-").replace(/^$/, "normal").replace(/^/, "iphone-" + generation.id + "-")} key={item}>
+            <Link href={"/iphone/" + getModelSlug(generation.id, item)} key={item}>
               {item} <ChevronRight size={13} />
             </Link>
           ))}
