@@ -1,6 +1,7 @@
 export type PhoneColor = {
   name: string;
   hex: string;
+  imageFilter: string;
 };
 
 export type IPhoneGeneration = {
@@ -33,10 +34,10 @@ export const generations: IPhoneGeneration[] = [
     imageNote: "Imagen de referencia del modelo Pro. La unidad publicada tendrá fotografías propias.",
     accent: "#b9b7ae",
     colors: [
-      { name: "Titanio negro", hex: "#383838" },
-      { name: "Titanio blanco", hex: "#dcdad5" },
-      { name: "Titanio azul", hex: "#4b5c79" },
-      { name: "Titanio natural", hex: "#b9b7ae" }
+      { name: "Titanio negro", hex: "#383838", imageFilter: "grayscale(.78) brightness(.58) contrast(1.12)" },
+      { name: "Titanio blanco", hex: "#dcdad5", imageFilter: "grayscale(.92) brightness(1.14) contrast(.96)" },
+      { name: "Titanio azul", hex: "#4b5c79", imageFilter: "hue-rotate(145deg) saturate(1.35) brightness(.94)" },
+      { name: "Titanio natural", hex: "#b9b7ae", imageFilter: "sepia(.14) saturate(.72) brightness(1.03)" }
     ],
     variants: ["iPhone 15", "iPhone 15 Plus", "iPhone 15 Pro", "iPhone 15 Pro Max"],
     storage: ["128 GB", "256 GB", "512 GB", "1 TB"],
@@ -53,10 +54,10 @@ export const generations: IPhoneGeneration[] = [
     imageNote: "Imagen de referencia del modelo Pro. La unidad publicada tendrá fotografías propias.",
     accent: "#c8a77d",
     colors: [
-      { name: "Titanio negro", hex: "#363636" },
-      { name: "Titanio blanco", hex: "#e4e2de" },
-      { name: "Titanio natural", hex: "#bbb5a9" },
-      { name: "Titanio del desierto", hex: "#c8a77d" }
+      { name: "Titanio negro", hex: "#363636", imageFilter: "grayscale(.8) brightness(.58) contrast(1.12)" },
+      { name: "Titanio blanco", hex: "#e4e2de", imageFilter: "grayscale(.92) brightness(1.16) contrast(.94)" },
+      { name: "Titanio natural", hex: "#bbb5a9", imageFilter: "sepia(.12) saturate(.66) brightness(1.06)" },
+      { name: "Titanio del desierto", hex: "#c8a77d", imageFilter: "sepia(.48) saturate(1.34) hue-rotate(350deg) brightness(1.02)" }
     ],
     variants: ["iPhone 16", "iPhone 16 Plus", "iPhone 16 Pro", "iPhone 16 Pro Max"],
     storage: ["128 GB", "256 GB", "512 GB", "1 TB"],
@@ -73,9 +74,9 @@ export const generations: IPhoneGeneration[] = [
     imageNote: "Imagen de referencia del modelo Pro. La unidad publicada tendrá fotografías propias.",
     accent: "#1e3358",
     colors: [
-      { name: "Plata", hex: "#d5d7d9" },
-      { name: "Naranja cósmico", hex: "#cf7444" },
-      { name: "Azul profundo", hex: "#243a5c" }
+      { name: "Plata", hex: "#d5d7d9", imageFilter: "grayscale(.9) brightness(1.12) contrast(.95)" },
+      { name: "Naranja cósmico", hex: "#cf7444", imageFilter: "sepia(.78) saturate(1.72) hue-rotate(352deg) brightness(1.02)" },
+      { name: "Azul profundo", hex: "#243a5c", imageFilter: "hue-rotate(165deg) saturate(1.48) brightness(.9)" }
     ],
     variants: ["iPhone 17", "iPhone 17 Pro", "iPhone 17 Pro Max"],
     storage: ["256 GB", "512 GB", "1 TB"],
@@ -92,10 +93,10 @@ export const generations: IPhoneGeneration[] = [
     imageNote: "Imagen conceptual de referencia; confirma el acabado de cada unidad antes de comprar.",
     accent: "#783344",
     colors: [
-      { name: "Negro", hex: "#202124" },
-      { name: "Plata", hex: "#d9dadd" },
-      { name: "Glaciar", hex: "#b9cfe0" },
-      { name: "Borgoña", hex: "#783344" }
+      { name: "Negro", hex: "#202124", imageFilter: "grayscale(.9) brightness(.48) contrast(1.24)" },
+      { name: "Plata", hex: "#d9dadd", imageFilter: "grayscale(.9) brightness(1.3) contrast(.92)" },
+      { name: "Glaciar", hex: "#b9cfe0", imageFilter: "hue-rotate(165deg) saturate(.52) brightness(1.1)" },
+      { name: "Borgoña", hex: "#783344", imageFilter: "sepia(.18) saturate(1.14) hue-rotate(317deg) brightness(.98)" }
     ],
     variants: ["iPhone 18 Pro", "iPhone 18 Pro Max"],
     storage: ["256 GB", "512 GB", "1 TB", "2 TB"],
