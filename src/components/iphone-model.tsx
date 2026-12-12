@@ -38,19 +38,19 @@ function CameraLens({ position, size = 1 }: { position: [number, number, number]
         <cylinderGeometry args={[0.174, 0.174, 0.055, 48]} />
         <meshPhysicalMaterial color="#30353d" metalness={0.94} roughness={0.19} />
       </mesh>
-      <mesh rotation={[Math.PI / 2, 0, 0]}>
+      <mesh position={[0, 0, -0.028]} rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[0.145, 0.145, 0.02, 48]} />
         <meshPhysicalMaterial color="#070a10" metalness={0.5} roughness={0.12} clearcoat={1} />
       </mesh>
-      <mesh position={[0, 0, -0.014]}>
+      <mesh position={[0, 0, -0.041]}>
         <circleGeometry args={[0.119, 48]} />
         <meshPhysicalMaterial color="#081525" metalness={0.72} roughness={0.08} clearcoat={1} side={THREE.DoubleSide} />
       </mesh>
-      <mesh position={[-0.038, 0.043, -0.018]}>
+      <mesh position={[-0.038, 0.043, -0.043]}>
         <circleGeometry args={[0.031, 24]} />
         <meshBasicMaterial color="#8fbbe7" transparent opacity={0.78} side={THREE.DoubleSide} />
       </mesh>
-      <mesh position={[0.045, -0.052, -0.019]}>
+      <mesh position={[0.045, -0.052, -0.044]}>
         <circleGeometry args={[0.012, 20]} />
         <meshBasicMaterial color="#d5e7fb" transparent opacity={0.55} side={THREE.DoubleSide} />
       </mesh>
@@ -104,16 +104,16 @@ function RearCameraSystem({ width, height, depth, generationId }: {
       {lenses.map((position, index) => (
         <CameraLens key={index} position={position} size={newerLayout ? 0.9 : 0.94} />
       ))}
-      <mesh position={[centerX + islandWidth * 0.31, centerY - 0.22, backZ - 0.094]}>
+      <mesh position={[centerX + islandWidth * 0.31, centerY - 0.22, backZ - 0.094]} rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[0.053, 0.053, 0.032, 32]} />
         <meshStandardMaterial color="#d6d9de" emissive="#f8e9cf" emissiveIntensity={0.2} metalness={0.65} />
       </mesh>
-      <mesh position={[centerX + islandWidth * 0.18, centerY - 0.22, backZ - 0.094]}>
+      <mesh position={[centerX + islandWidth * 0.18, centerY - 0.22, backZ - 0.094]} rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[0.035, 0.035, 0.028, 28]} />
         <meshStandardMaterial color="#131923" metalness={0.75} roughness={0.25} />
       </mesh>
       {generationId === "17" || generationId === "18" ? (
-        <mesh position={[centerX + islandWidth * 0.41, centerY + 0.22, backZ - 0.094]}>
+        <mesh position={[centerX + islandWidth * 0.41, centerY + 0.22, backZ - 0.094]} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.045, 0.045, 0.025, 28]} />
           <meshStandardMaterial color="#111923" metalness={0.8} roughness={0.18} />
         </mesh>
@@ -216,7 +216,7 @@ function PhoneBody({ color, isMax, generationId }: Props) {
 
       <AntennaBand width={width} y={height * 0.36} depth={depth} />
       <AntennaBand width={width} y={-height * 0.36} depth={depth} />
-      <RoundedBox args={[0.29, 0.065, 0.025]} radius={0.03} smoothness={8} position={[0, -height / 2 - 0.001, 0]}>
+      <RoundedBox args={[0.29, 0.025, 0.065]} radius={0.03} smoothness={8} position={[0, -height / 2 - 0.002, 0]}>
         <meshStandardMaterial color="#06080c" metalness={0.45} roughness={0.5} />
       </RoundedBox>
 
