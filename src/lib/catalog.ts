@@ -10,14 +10,6 @@ export type Generation = {
   image: string;
   imageAlt: string;
   imageCredit: string;
-  sketchfabId: string;
-  modelCreator: string;
-  modelUrl: string;
-  modelNotice: string;
-  sketchfabProMaxId: string;
-  modelMaxCreator: string;
-  modelMaxUrl: string;
-  modelMaxNotice: string;
 };
 
 export const generations: Generation[] = [
