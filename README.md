@@ -1,18 +1,35 @@
 # iPhone Santa Marta
 
-Showroom de iPhone con estética oscura y metálica, fotografías de producto de referencia, exploración por generaciones y categorías de estado.
+Showroom de iPhone con estética oscura y metálica, visor 3D transparente e interactivo, selección por generaciones y categorías de estado.
 
 ## Primera fase de interfaz
 
 - Portada cinematográfica y navegación adaptable.
-- Fotografías de referencia de los iPhone 15 Pro, 16 Pro, 17 Pro y 18 Pro.
-- Selector Pro / Pro Max y cambio de generación.
-- Vista ampliada de la fotografía del modelo.
-- Tarjetas de condición interactivas: nuevos, usados como nuevos, reacondicionados y exhibición.
-- Ventanas informativas por condición y consulta de disponibilidad mediante WhatsApp.
+- Visor 3D de Sketchfab con fondo transparente, giro automático pausado y rotación manual con mouse o dedo.
+- Modelos 3D separados para Pro y Pro Max en las generaciones 15, 16, 17 y 18.
+- Créditos visibles de cada creador y enlace a la licencia Creative Commons Attribution.
+- Vista ampliada 3D.
+- Tarjetas interactivas de condición: nuevos, usados como nuevos, reacondicionados y exhibición.
 - Transiciones de entrada y desplazamiento suave.
 
-Las fotografías actuales representan el diseño del modelo, no una unidad específica en venta. Las fotos y videos propios de cada unidad se integrarán en su ficha cuando se implemente el inventario. Antes de usar imágenes de terceros comercialmente, conviene sustituirlas por fotografías propias o recursos con permiso de uso.
+## Créditos de modelos 3D
+
+Los modelos son recreaciones independientes publicadas en Sketchfab bajo Creative Commons Attribution. No son archivos oficiales de Apple:
+
+| Versión | Creador | Fuente |
+|---|---|---|
+| iPhone 15 Pro | Sketcher | https://sketchfab.com/3d-models/iphone-15-pro-9e045e469d514fea9dda2ccd161f5fa3 |
+| iPhone 15 Pro Max | MajdyModels | https://sketchfab.com/3d-models/iphone-15-pro-max-5b7b35513a154ac69619dc2b2fe15686 |
+| iPhone 16 Pro | tranminhluan | https://sketchfab.com/3d-models/iphone-16-pro-96be8c7e49fa4f949855db3e7f2e64e0 |
+| iPhone 16 Pro Max | MajdyModels | https://sketchfab.com/3d-models/iphone-16-pro-max-41a071ae12794b668502f58d1e0fd1a3 |
+| iPhone 17 Pro | Ranguel | https://sketchfab.com/3d-models/iphone-17-pro-4541aa8a28324b33a2baaf81d263aaec |
+| iPhone 17 Pro Max | Ranguel | https://sketchfab.com/3d-models/phone-17-pro-max-66809964eff043a39d553c3795995008 |
+| iPhone 18 Pro | Ranguel | https://sketchfab.com/3d-models/iphone-18-277f42d6bdd14cf08b47079311575ecb |
+| iPhone 18 Pro Max | Ranguel | https://sketchfab.com/3d-models/iphone-18-pro-max-00c7189b1cb84cc79dc4d919400f3f03 |
+
+Los modelos de iPhone 18 Pro y 18 Pro Max son conceptuales/no oficiales. La representación 3D es ilustrativa y no sustituye las fotos o videos de la unidad real que se publique.
+
+Sketchfab sirve el visor en un iframe transparente con interacción de giro. La transparencia se configura con \`transparent=1\`; el giro automático se configura con \`autospin\`. Se deja visible la marca de agua y se muestra atribución enlazada a cada creador.
 
 ## Despliegue recomendado: Vercel
 
@@ -27,10 +44,6 @@ Las fotografías actuales representan el diseño del modelo, no una unidad espec
 
 Cada push nuevo a la rama \`main\` generará un nuevo despliegue de producción cuando el repositorio esté conectado al proyecto de Vercel.
 
-## Dominio
-
-Vercel asignará un dominio inicial con el nombre del proyecto, sujeto a disponibilidad. En Settings → Domains puedes añadir o cambiar el dominio \`*.vercel.app\` cuando esté libre.
-
 ## Desarrollo local opcional
 
 Se puede trabajar con GitHub + Vercel sin ejecutar el sitio localmente. Para ejecutar localmente:
@@ -42,10 +55,3 @@ npm run dev
 \`\`\`
 
 Abre http://localhost:3000.
-
-## Scripts
-
-- \`npm run dev\` — desarrollo.
-- \`npm run build\` — compilación de producción.
-- \`npm run start\` — servidor de producción.
-- \`npm run lint\` — ESLint.
