@@ -237,7 +237,7 @@ export default function Showroom() {
               Explorar {selectedVariant} <ArrowUpRight size={15} />
             </Link>
           </div>
-          <div className="generation-selected-visual" style={{ "--generation-accent": color?.hex ?? generation.accent } as CSSProperties}>
+          <div className="generation-selected-visual" style={{ "--generation-accent": color?.hex ?? generation.accent } as CSSProperties & { ["--generation-accent"]: string }}>
             <div className="selected-visual-glow" />
             <img src={generation.image} alt={generation.imageAlt} loading="lazy" />
             <span className="visual-side-label">{generation.imageNote}</span>
@@ -289,7 +289,7 @@ export default function Showroom() {
           <h2>Un color que<br /><em>habla de ti.</em></h2>
           <p>Selecciona un acabado de referencia para explorar la paleta de {generation.model} Pro.</p>
         </div>
-        <div className="color-stage" style={{ "--selected-color": color?.hex ?? generation.accent } as CSSProperties} data-reveal>
+        <div className="color-stage" style={{ "--selected-color": color?.hex ?? generation.accent } as CSSProperties & { ["--selected-color"]: string }} data-reveal>
           <div className="color-stage-halo" />
           <div className="color-stage-product">
             <img src={generation.image} alt={generation.imageAlt} loading="lazy" />
